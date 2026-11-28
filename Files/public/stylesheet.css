@@ -283,3 +283,33 @@ body {
     overflow-wrap: break-word;
     padding: 5px;
 }
+
+/* View Students Results */
+
+#studentResults {
+    margin-top: 20px;
+}
+
+#studentResults th,
+#studentResults td {
+    padding: 10px;
+    border: 1px solid #456990;
+    text-align: left;
+}
+
+#studentResults th {
+    background-color: #114B5F;
+    color: white;
+}
+
+#studentResults table {
+    background-color: #f0f4f8;
+    border-collapse: collapse;
+}
+#studentResults tbody tr:nth-child(even) {
+    background-color: #E4FDE1;
+}
+
+#studentResults tbody tr:hover {
+    background-color: #c9dce8;
+}
