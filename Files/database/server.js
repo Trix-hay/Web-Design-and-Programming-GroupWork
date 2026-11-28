@@ -258,13 +258,13 @@ app.get("/viewCoursesByStudent", (req, res) => {
 });
 
 app.get("/viewCoursesByInstructor", (req, res) => {
-
+    const instructorId = req.query.instructorId;
     //1. Do SQL Query for desired elements
     db.all(
         `SELECT course_prefix, course_number, course_section, course_name, course_days_offered, 
         course_time, course_room, course_credit_hours, course_enrollment_cap 
-        FROM Courses`,
-        [],
+        FROM Courses WHERE instructor_id = ?`,
+        [instructorId],
         //2. Send response as JSON
         (err, rows) => {
             if (err) {

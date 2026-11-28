@@ -939,19 +939,78 @@ if (viewCoursesForm) { // Maisee
                     option.textContent = instructor.instructor_first_name + " " + instructor.instructor_last_name;
                     instructorSelectList.appendChild(option);
                 });
+
+                instructorSelectList.addEventListener("change", function (e) {
+                    console.log("Instructor selected: ", e.target.value);
+                    if (document.getElementById("viewCoursesTable")) {
+                    
+                        document.getElementById("viewCoursesTable").remove(); //possibly change to hidden?
+                    }
+
+                    const instructorId = e.target.value;
+                    console.log(instructorId);
+                    fetch("/viewCoursesByInstructor?instructorId=" + instructorId) // send instructorId in the URL since server is set up with app.get for this route
+                    .then(response => response.json())
+                    .then(courses => {
+                        console.log(courses);
+                        if (courses.length == 0) {
+                            console.log("No courses taught by this instructor.");
+                            alert("No courses taught by this instructor.");
+                        }
+                        else {
+                        //define constants (overarching container, aka table div tag. use a neutral name so we can hide it if radio button is changed)
+                            const tableDiv = document.createElement("div");
+                            const main = document.querySelector("main");
+                            tableDiv.id = "viewCoursesTable";
+                            console.log("Created table div.");
+                            main.appendChild(tableDiv);
+
+                            const table = document.createElement("table");
+                            const tableBody = document.createElement("tbody");
+                            const tHead = document.createElement("thead");
+                            const tHeadRow = document.createElement("tr");
+
+                            const columnNames = Object.keys(courses[0]); // get all the property names
+
+                            for (let i = 0; i < columnNames.length; i++) {
+                                const tHeadData = document.createElement("th");
+                                tHeadData.textContent = columnNames[i]
+                                    .replaceAll("_", " ") //replace the underscores in the names with spaces
+                                    .replace(/\b\w/g, char => char.toUpperCase()); // use RegEx that identifies the first character in each word to change to capital letter
+                                tHeadRow.appendChild(tHeadData);
+                            }
+
+                            console.log("Table head cells appended to table head.");
+
+                            courses.forEach(course => { //create a row for every student, append every row to tbody
+                                
+                                const tableRow = document.createElement("tr");
+                                tableBody.appendChild(tableRow);
+                                console.log("Table row appended to table body.");
+                                
+                                for (let i = 0; i < columnNames.length; i++) {
+                                    const tData = document.createElement("td");
+                                    tData.textContent = course[columnNames[i]]; // explain more
+                                    tableRow.appendChild(tData);
+                                    console.log("Data appended to table row.");
+                                }
+                            });
+
+                            table.appendChild(tableBody);
+                            console.log("Table body appended to table.");
+
+                            tHead.appendChild(tHeadRow);
+                            console.log("Table header row appended to table head.");
+
+                            table.appendChild(tHead);
+                            console.log("Table head appended to table.");
+                            
+                            tableDiv.appendChild(table);
+                            console.log("Table is appended to table div.");
+                        } 
+                    });
+                });                
             });
         }
-
-        fetch("/viewCoursesByInstructor")
-            .then(response => response.json())
-            .then(instructors => {
-                //define constants (overarching container, aka table div tag. use a neutral name so we can hide it if radio button is changed)
-                //create table HTML 
-                //do instructors.forEach so rows are created for every student
-                //create table-specific HTML elements (rows, columns, etc.) and append to table
-                    //specify attributes for elements (fill in table fields, etc.)
-                
-            });
-
     });
 }
