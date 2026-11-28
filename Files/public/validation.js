@@ -776,13 +776,56 @@ if (viewStudentsForm) { // Beatrice
             });
 
         }
-        else if(selectedOption.value == "bySemester"){ // will continue from here
+          else if(selectedOption.value == "bySemester"){ // when the user selects by semester
+            const selectedSemester = document.getElementById("semesterList").value;  // gets the semester value
+            if (selectedSemester ==""){
+                alert("select a semester");
+                return;
+            }
+            const semesterData =selectedSemester.split("|"); // this separates the semester and year.
+            const semester = semesterData[0]; // gets the semester
+            const year = semesterData[1]; // gets the year
+            fetch("/viewStudentsBySemester?semester=" + semester + "&year=" + year )
+            .then(response => response.json())
+            .then(students => {
+                const studentResults = document.getElementById("studentResults")
+                studentResults.innerHTML = "";
+                if(students.length == 0){
+                   studentResults.textContent = "No students registered in this semester and year."
+                   return;
+                }
+                const table = document.createElement("table");
+                const thead =document.createElement("thead");
+                const headerrow = document.createElement("tr");
+                const headers = ["First Name", "Last Name", "Year", "Major", "Email" ,"Course", "Section"];
+                 headers.forEach(header =>{
+                    const th = document.createElement("th");
+                    th.textContent=header;
+                    headerrow.appendChild(th);
+                });
+                thead.appendChild(headerrow);
+                table.appendChild(thead);
+                const tbody = document.createElement("tbody");
+                students.forEach(student => {
+                    const row = document.createElement("tr");
+                    const studentData =[student.student_first_name, student.student_last_name, student.student_year, student.student_major, student.student_email, student.course_prefix +" " + student.course_number,student.course_section];
+                    studentData.forEach(data =>{
+                        const td = document.createElement("td");
+                        td.textContent = data;
+                        row.appendChild(td);
+                    });
+                    tbody.appendChild(row);
 
-        }
+                });
+                table.appendChild(tbody);
+                studentResults.appendChild(table); // put the results in the bigger table
+                
+            });
 
+        }  
     });
-
 }
+
 
 if (viewCoursesForm) { // Maisee
 
