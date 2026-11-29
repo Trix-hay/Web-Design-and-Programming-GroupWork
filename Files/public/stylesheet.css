@@ -264,6 +264,8 @@ body {
     line-height: 1.5;
 }
 
+/* View Courses table 
+
 #viewCoursesTable {
     width: 100%; 
     table-layout: fixed;
@@ -283,6 +285,36 @@ body {
     overflow-wrap: break-word;
     padding: 5px;
 }
+*/ 
+
+#viewCoursesTable {
+    margin-top: 20px;
+}
+
+#viewCoursesTable th,
+#viewCoursesTable td {
+    padding: 10px;
+    border: 1px solid #456990;
+    text-align: center;
+}
+
+#viewCoursesTable th {
+    background-color: #114B5F;
+    color: white;
+}
+
+#viewCoursesTable table {
+    background-color: #f0f4f8;
+    border-collapse: collapse;
+}
+
+#viewCoursesTable tbody tr:nth-child(even) {
+    background-color: #E4FDE1;
+}
+
+#viewCoursesTable tbody tr:hover {
+    background-color: #c9dce8;
+}
 
 /* View Students Results */
 
@@ -294,7 +326,7 @@ body {
 #studentResults td {
     padding: 10px;
     border: 1px solid #456990;
-    text-align: left;
+    text-align: center;
 }
 
 #studentResults th {
