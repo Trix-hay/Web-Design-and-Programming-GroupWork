@@ -10,7 +10,7 @@
 
         <meta name="description" content="A User Manual for the Course Registration System">
 
-        <link rel="stylesheet" href="../stylesheet.css">
+        <link rel="stylesheet" href="stylesheet.css">
 
     </head>
 
@@ -18,7 +18,7 @@
 
         <header>
 
-            <a href="index.html">
+            <a href="homepage.html">
                 <h1>Course Registration System</h1>
             </a>
 
@@ -35,7 +35,7 @@
 
         <nav>
 
-            <a href="index.html">Home</a>
+            <a href="homepage.html">Home</a>
 
             <a href="enrollstudent.html">Enroll Student</a>
 
@@ -69,6 +69,10 @@
 
                 <a href="#overview">Overview</a>
 
+                <a href="#installation">Installation and Setup</a>
+
+                <a href="#starting-application">Starting the Application</a>
+
                 <a href="#home-page">Home Page</a>
 
                 <a href="#enroll-student">Enroll Student</a>
@@ -81,6 +85,10 @@
 
                 <a href="#drop-course">Drop Course</a>
 
+                <a href ="#view-course">View Courses</a>
+
+                <a href ="#view-students">View Students</a>
+
             </nav>
 
 
@@ -89,13 +97,127 @@
             <h2 id="overview">Overview</h2>
 
             <p>
-                The Course Registration System is a web-based system that allows users to manage information related to students, instructors, courses, and course registrations. Users can enroll students, add instructors, 
-                add courses, register students for courses, and drop students from courses.The system consists of several pages, each designed for a specific task. The Home Page provides an introduction to the system and navigation links to the other pages. 
-                The Enroll Student page allows users to enter information for a new student. The Add Instructor page allows
-                users to enter instructor information. The Add Course page allows users to enter information about a course, including its semester, course number, section, meeting days and times, credit hours, instructor, and enrollment limit. 
-                The Register Course page is used to register a student for a course, while the Drop Course page is used to remove a student from a course.
-                This manual explains the purpose of each page, describes the fields and controls available to users, and provides examples of the information that can be entered into each form.
+                The Course Registration System is a web-based application that allows users to manage information related to students, instructors, courses, and course registrations. The system stores and retrieves information from a SQLite database, allowing users to access and manage existing records.
+                The system consists of several pages, each designed for a specific task. The Home Page provides an introduction to the system and navigation links to the other pages. The Enroll Student page allows users to add new students, while the Add Instructor page allows users to add instructor information. The Add Course page allows users to create courses by providing information such as the semester, course number, section, meeting days and times, credit hours, instructor, and enrollment capacity.
+                The Register Course page allows users to register students for available courses, while the Drop Course page allows users to remove students from courses they are currently registered for. The View Courses page allows users to view courses registered for by a particular student or taught by a particular instructor. The View Students page allows users to view students registered for a specific course or all courses within a particular semester and year.
+                This manual provides instructions for installing, starting, and using the Course Registration System. It explains the purpose of each page, describes the available fields and controls, provides examples, and explains the validation rules, confirmation messages, and error messages that users may encounter.
             </p>
+
+
+            <!--Installation and setup-->
+            <h2 id="installation">Installation and Setup</h2>
+            <h3>Software Requirements</h3>
+            <p>
+                Before using the Course Registration System, the user
+                must have the following software installed:
+            </p>
+
+            <ul>
+                <li>Node.js - Required to run the application server.</li>
+                <li>Node Package Manager (npm) - Included with Node.js
+                    and used to install the required dependencies.</li>
+                <li>A web browser such as Google Chrome, Microsoft Edge,
+                    or Firefox.</li>
+                <li>A terminal or command prompt.</li>
+            </ul>
+
+            <!--We may have to change this later-->
+
+            <h3>Downloading the Application</h3>
+            <p>
+                The Course Registration System can be downloaded from 
+                the project's GitHub repository. Download the project
+                as a ZIP file and extract its contents into a folder
+                on your computer. Ensure that all project files remain
+                in their original folder structure.
+            </p>
+
+            <h3>Installing Dependencies</h3>
+            <p>
+                Follow the steps below to install the dependencies
+                required to run the application:
+            </p>
+
+            <ol>
+                <li>Open a terminal or command prompt.</li>
+                <li>Navigate to the folder containing the project files.</li>
+                <li>Enter the following command:
+                    <code>npm install</code>
+                </li>
+                <li>Wait for the installation to complete.</li>
+            </ol>
+
+            <p>
+                This command installs the required dependencies,
+                including Express and SQLite3.
+            </p>
+
+            <h3>Database Setup</h3>
+            <p>
+                The Course Registration System uses a SQLite database
+                named <code>CourseRegistration.db</code> to store
+                student, instructor, course, and registration information.
+            </p>
+
+            <p>
+                The database file is included with the project files.
+                Therefore, the user does not need to manually create
+                or initialize the database. The database file should
+                remain in its original location for the application
+                to function correctly.
+            </p>
+
+
+            <h2 id="starting-application">Starting the Application</h2>
+
+            <p>
+                After installing the required dependencies, follow the
+                steps below to start the Course Registration System:
+            </p>
+
+            <ol>
+                <li>Open a terminal or command prompt.</li>
+
+                <li>Navigate to the project folder containing
+                    the server.js file.</li>
+
+                <li>Enter the following command to start the server:
+                    <code>node server.js</code>
+                </li>
+
+                <li>Wait for the server to start.</li>
+
+                <li>Open a web browser and enter the following URL:
+                    <a href="http://localhost:5678">
+                        http://localhost:5678
+                    </a>
+                </li>
+
+                <li>The Home Page of the Course Registration System
+                    will be displayed. Use the navigation menu to
+                    access the desired page.</li>
+            </ol>
+
+            <p>
+                The terminal must remain open while the application
+                is running.
+            </p>
+
+
+            <h3>Stopping the Application</h3>
+
+            <p>
+                To stop the application, return to the terminal or
+                command prompt where the server is running and press
+                <code>Ctrl + C</code>.
+            </p>
+
+            <p>
+                To use the application again, restart the server
+                by running the <code>node server.js</code> command.
+                Previously stored information will remain in the database.
+            </p>
+
 
 
             <!-- Home Page -->
@@ -109,9 +231,16 @@
             </p>
             <h3>Detailed Description</h3>
             <p>
-                The Home Page contains the title of the Course Registration System at the top of the page, along with a brief description of the system. 
-                A navigation menu is located on the page and provides links to the Enroll Student, Add Instructor, Add Course, Register Course, Drop Course, User Manual, and Programmer Manual pages.
-                Users can select a link from the navigation menu to access the corresponding page. The Home Page does not require the user to enter any information.
+                 The Home Page contains the title of the Course Registration System at the top of the page, along with a brief description of the system.
+
+                A navigation menu is located on the page and provides links
+                to the Enroll Student, Add Instructor, Add Course,
+                Register Course, Drop Course, View Courses, View Students,
+                User Manual, and Programmer Manual pages.
+
+                Users can select a link from the navigation menu to access
+                the corresponding page. The Home Page does not require
+                the user to enter any information.
             </p>
 
 
@@ -120,13 +249,20 @@
             <h2 id="enroll-student">Enroll Student</h2>
             <h3>Summary</h3>
             <p>
-                The enroll student page allows the user to enter student information
-                and add to the web application.
+                 The Enroll Student page allows users to enter
+                a student's personal and academic information
+                and add the student to the database.
             </p>
             <h3>Detailed Description</h3>
             <p>
-            The page contains a form where the user enters the student's personal and academic information. 
-            Each field should be completed with information that identifies and describes the student. It has the following fields:
+            The page contains a form where the user enters
+            the student's personal and academic information.
+            After completing the form, the user submits the
+            information. If the information meets the validation
+            requirements, the student's record is added to
+            the database.
+
+    The form contains the following fields:
             </p>
 
             <h4>1. Student First Name</h4>
@@ -675,14 +811,14 @@
                         <td>Student First Name</td>
                         <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
                         <td>Mary, Ann-Marie, M'ckennie</td>
-                        <td>"Error: first name does not match the required format."</td>
+                        <td>"Error: first name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
                     </tr>
 
                     <tr>
                         <td>Student Last Name</td>
                         <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
                         <td>Harrel, O'Brien, Bob-Chase</td>
-                        <td>"Error: last name does not match the required format."</td>
+                        <td>"Error: last name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
                     </tr>
 
                     <tr>
@@ -690,28 +826,28 @@
                         <td>Semester and Year</td>
                         <td>Required field, must consist of four digits and cannot be before 2026.</td>
                         <td>Summer 2027</td>
-                        <td>"Error: semester does not match the required format."</td>
+                        <td>"Error: semester does not match the required format. The year should consist of 4 digits and can not be before 2026."</td>
                     </tr>
 
                     <tr>
                         <td>Course Prefix</td>
                         <td>Required field, must have either 3 or 4 capital letters.</td>
                         <td>ART, CSCI, MATH</td>
-                        <td>"Error: course prefix does not match the required format."</td>
+                        <td>"Error: course prefix does not match the required format. The prefix must be 3 or 4 uppercase letters."</td>
                     </tr>
 
                     <tr>
                         <td>Course Number</td>
                         <td>Required field, must have exactly 3 digits and must be between 100 and 499.</td>
                         <td>101, 385, 495</td>
-                        <td>"Error: course number does not match the required format."</td>
+                        <td>"Error: course number does not match the required format. The course number should be exactly 3 digits and be between 100 and 499."</td>
                     </tr>
 
                     <tr>
                         <td>Course Section</td>
                         <td>Required field, must have exactly 2 digits.</td>
                         <td>01, 02, 03</td>
-                        <td>"Error: course section does not match the required format."</td>
+                        <td>"Error: course section does not match the required format. The course section must be exactly 2 digits."</td>
                     </tr>
                 </tbody>
             </table>
@@ -794,14 +930,14 @@
                         <td>Student First Name</td>
                         <td>Required field,must be a string. Spaces, hyphens and apostrophes are allowed.</td>
                         <td>Mary, Ann-Marie, M'ckennie</td>
-                        <td>"Error: first name does not match the required format."</td>
+                        <td>"Error: first name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
                     </tr>
 
                     <tr>
                         <td>Student Last Name</td>
                         <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
                         <td>Harrel, O'Brien, Bob-Chase</td>
-                        <td>Error: last name does not match the required format."</td>
+                        <td>"Error: last name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
                     </tr>
 
                     <tr>
@@ -809,31 +945,99 @@
                         <td>Semester and Year</td>
                         <td>Required field, must consist of four digits and cannot be before 2026.</td>
                         <td>Summer 2027</td>
-                        <td>"Error: semester does not match the required format."</td>
+                        <td>"Error: semester does not match the required format. The year should consist of 4 digits and can not be before 2026."</td>
                     </tr>
 
                     <tr>
                         <td>Course Prefix</td>
                         <td>Required field, must have either 3 or 4 capital letters.</td>
                         <td>ART, CSCI, MATH</td>
-                        <td>"Error: course prefix does not match the required format."</td>
+                        <td>"Error: course prefix does not match the required format. The prefix must be 3 or 4 uppercase letters."</td>
                     </tr>
 
                     <tr>
                         <td>Course Number</td>
                         <td>Required field, must have exactly 3 digits and must be between 100 and 499.</td>
                         <td>101, 385, 495</td>
-                        <td>"Error: course number does not match the required format."</td>
+                        <td>"Error: course number does not match the required format. The course number should be exactly 3 digits and be between 100 and 499."</td>
                     </tr>
 
                     <tr>
                         <td>Course Section</td>
                         <td>Required field, must have exactly 2 digits.</td>
                         <td>01, 02, 03</td>
-                        <td>"Error: course section does not match the required format."</td>
+                        <td>"Error: course section does not match the required format. The course section must be exactly 2 digits."</td>
                     </tr>
                 </tbody>
             </table>
+            
+
+            <!--View Course Page-->
+
+            <h2 id="view-course">View Courses</h2>
+            <h3>Summary</h3>
+            <p>
+                The View Course page allows users to view a list of courses that a particular student is registered for 
+                or courses taught by a particular instructor.
+            </p>
+            <h3>Detailed Description</h3>
+            <p>
+                The page allows the user to choose how they would like to view courses by selecting one of two radio buttons. Depending on the selected option, 
+                a dropdown list of students or instructors is displayed.
+            </p>
+            <h4>1. By Student</h4>
+            <p>
+                Select the By Student option to view courses that a particular student is registered for. Select the student's name from the dropdown list. The corresponding courses will automatically be displayed in a table.
+                Example: John Smith.
+            </p>
+
+            <h4>2. By Instructor</h4>
+            <p>
+              Select the By Instructor option to view courses taught by a particular instructor. Select the instructor's name from the dropdown list. The corresponding courses will automatically be displayed in a table.
+              Example: Matthew Williamson.  
+            </p>
+            <h3>Validation Rules And Messages</h3>
+            <p>
+                The page does not require text input because users select information from predefined dropdown lists.
+                However, when students has no registered courses, a No courses registered for this student message pops up.
+                When instructor has no assigned courses, a No courses taught by this instructor message pops up.
+            </p>
+
+
+            
+            <!--View Students Page-->
+
+            <h2 id="view-students">View Students</h2>
+            <h3>Summary</h3>
+            <p>
+                The View Students page allows users to view a list of students registered for a specific course or all courses within a particular semester and year.
+            </p>
+            <h3>Detailed Description</h3>
+            <p>
+                The page contains two radio buttons that allow users to choose how they would like to view students. Depending on the selected option, a dropdown list of courses or semesters is displayed.
+            </p>
+            <h4>1. By Course</h4>
+            <p>
+                Select the By Course option to view students registered for a particular course. Select the desired course from the dropdown list.
+                Example: CSCI 330 .A table containing the students' first names, last names, academic years, majors, and email addresses 
+                will automatically be displayed.
+            </p>
+
+            <h4>2. By Semester</h4>
+            <p>
+                Select the By Semester option to view students registered for courses within a particular semester and year. Select the desired semester from the dropdown list.
+                Example: Fall 2028.
+                The table will display student information along with the course prefix, course number, and section. A student registered for multiple courses may appear more than once.
+            </p>
+            <h3>Validation Rules And Messages</h3>
+            <p>
+                The page does not require text input because users select information from predefined dropdown lists.
+                However, when no students registered for the selected course, a No students registered in this course message pops up.
+                When no students registered for the selected semester, a No students registered in this semester and year message pops up.
+            </p>
+
+
+
 
         </main>
 
