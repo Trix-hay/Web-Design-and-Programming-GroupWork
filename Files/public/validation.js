@@ -724,18 +724,16 @@ if (viewStudentsForm) { // Beatrice
         }
 
     });
-    // what happens when the view students button is clicked
-    viewStudentsForm.addEventListener("submit",function(e){
-        e.preventDefault();
-        const selectedOption = document.querySelector('input[name="howToView"]:checked'); // gets which radio button is selected
-        if (selectedOption == null){
-            alert("select either By Course or By Semester");
-            return;
+    // what happens when a course or semester is selected
+    viewStudentsForm.addEventListener("change",function(e){
+        if (e.target.type =="radio"){
+            document.getElementById("studentResults").innerHTML ="";
         }
-        if (selectedOption.value == "byCourse"){
+        
+        if (e.target.id == "courseList"){
             const courseID = document.getElementById("courseList").value;
             if (courseID ==""){
-                alert("select a course");
+                document.getElementById("studentResults").innerHTML ="";
                 return;
             }
             fetch("/viewStudentsByCourse?course_id=" + courseID) // get the courseid
@@ -776,10 +774,10 @@ if (viewStudentsForm) { // Beatrice
             });
 
         }
-          else if(selectedOption.value == "bySemester"){ // when the user selects by semester
+          else if(e.target.id == "semesterList"){ // when the user selects by semester
             const selectedSemester = document.getElementById("semesterList").value;  // gets the semester value
             if (selectedSemester ==""){
-                alert("select a semester");
+                document.getElementById("studentResults").innerHTML="";
                 return;
             }
             const semesterData =selectedSemester.split("|"); // this separates the semester and year.
@@ -791,7 +789,7 @@ if (viewStudentsForm) { // Beatrice
                 const studentResults = document.getElementById("studentResults")
                 studentResults.innerHTML = "";
                 if(students.length == 0){
-                   studentResults.textContent = "No students registered in this semester and year."
+                   alert("No students registered in this semester and year.")
                    return;
                 }
                 const table = document.createElement("table");
