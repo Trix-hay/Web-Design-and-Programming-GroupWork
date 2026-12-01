@@ -18,7 +18,7 @@
 
         <header>
 
-            <a href="homepage.html">
+            <a href="index.html">
                 <h1>Course Registration System</h1>
             </a>
 
@@ -35,7 +35,7 @@
 
         <nav>
 
-            <a href="homepage.html">Home</a>
+            <a href="index.html">Home</a>
 
             <a href="enrollstudent.html">Enroll Student</a>
 
@@ -98,9 +98,12 @@
 
             <p>
                 The Course Registration System is a web-based application that allows users to manage information related to students, instructors, courses, and course registrations. The system stores and retrieves information from a SQLite database, allowing users to access and manage existing records.
-                The system consists of several pages, each designed for a specific task. The Home Page provides an introduction to the system and navigation links to the other pages. The Enroll Student page allows users to add new students, while the Add Instructor page allows users to add instructor information. The Add Course page allows users to create courses by providing information such as the semester, course number, section, meeting days and times, credit hours, instructor, and enrollment capacity.
-                The Register Course page allows users to register students for available courses, while the Drop Course page allows users to remove students from courses they are currently registered for. The View Courses page allows users to view courses registered for by a particular student or taught by a particular instructor. The View Students page allows users to view students registered for a specific course or all courses within a particular semester and year.
-                This manual provides instructions for installing, starting, and using the Course Registration System. It explains the purpose of each page, describes the available fields and controls, provides examples, and explains the validation rules, confirmation messages, and error messages that users may encounter.
+                The system consists of several pages, each designed for a specific task. The Home Page provides an introduction to the system and navigation links to the other pages. 
+                <p>The Enroll Student page allows users to add new students, while the Add Instructor page allows users to add instructor information. The Add Course page allows users to create courses by providing information such as the semester, course number, section, meeting days and times, credit hours, instructor, and enrollment capacity.</p>
+                <p>The Register Course page allows users to register students for available courses, while the Drop Course page allows users to remove students from courses they are currently registered for.
+                The View Courses page allows users to view courses registered for by a particular student or taught by a particular instructor.</p>
+                The View Students page allows users to view students registered for a specific course or all courses within a particular semester and year.
+                <p>This manual provides instructions for installing, starting, and using the Course Registration System. It explains the purpose of each page, describes the available fields and controls, provides examples, and explains the validation rules, confirmation messages, and error messages that users may encounter.</p>
             </p>
 
 
@@ -261,8 +264,14 @@
             information. If the information meets the validation
             requirements, the student's record is added to
             the database.
+            <p>
+            Upon successful submission, a confirmation pop-up
+            displays the student's information that has been
+            added to the database. If an error occurs, an
+            appropriate error message is displayed.
+            </p>
 
-    The form contains the following fields:
+            <p>The form contains the following fields:</p>
             </p>
 
             <h4>1. Student First Name</h4>
@@ -367,7 +376,16 @@
             <h3>Detailed Description</h3>
             <p>
                 The page contains a form for entering the instructor's name, department, academic rank, and email address.
-                It has the following fields:
+                 If the information meets the validation requirements, the instructor's record is added to the database.
+
+                 <p>
+                Upon successful submission, a confirmation pop-up
+                displays the instructor's information that has been
+                added to the database. If an error occurs, an
+                appropriate error message is displayed.
+               </p>
+
+                <p>It has the following fields:</p>
             </p>
                 
             <h4>1. Instructor First Name</h4>
@@ -463,7 +481,8 @@
             </p>
             <h3>Detailed Description</h3>
             <p>The user enters the course information into the form. Some fields require the user to type information, while others require the user to select an option from a drop-down list.
-                It has the following fields:
+                 If the information meets the validation requirements, the course is successfully added to the databse.
+                 <p>It has the following fields:</p>
             </p>
 
 
@@ -745,7 +764,7 @@
             <h3>Detailed Description</h3>
             <p>
                 The form identifies both the student and the course for which the student is being registered. The user should enter the student's name and the information that identifies the specific course.
-                It has the following fields:
+                <p>It has the following fields:</p>
             </p>
 
             <h4>1. Student First Name</h4>
@@ -863,7 +882,7 @@
             <h3>Detailed Description</h3>
             <p>
                 The form identifies the student and the specific course from which the student should be dropped. The user enters the student's information and the information identifying the course.
-                It has the following fields:
+                <p>It has the following fields:</p>
             </p>
 
 
