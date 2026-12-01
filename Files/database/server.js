@@ -170,7 +170,12 @@ app.post("/addStudent", (req, res) => {
       else{
         res.status(201).json({
           success: true,
-          message: "Student added successfully."
+          message: "Student added successfully.",
+          firstname: firstname,
+          lastname: lastname,
+          year:year,
+          major: major,
+          email: email
         });
 
         console.log("Student added successfully.");
@@ -203,10 +208,15 @@ app.post("/addInstructor", (req, res) => {
           message: "Error adding instructor to the database."
         });
       }
-      else{
+     else{
         res.status(201).json({
           success: true,
-          message: "Instructor added successfully."
+          message: "Instructor added successfully.",
+          firstname: instructor_first_name,
+          lastname: instructor_last_name,
+          Rank:instructor_rank,
+          Department: instructor_dept,
+          email: instructor_email
         });
 
         console.log("Instructor added successfully.");
