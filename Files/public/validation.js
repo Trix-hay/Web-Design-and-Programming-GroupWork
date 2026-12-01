@@ -377,9 +377,24 @@ if (addInstructorForm) {
                 },
                 body: JSON.stringify(instructorData)
             })
+            
                 .then(response => response.json())
                 .then(data => {
-                    alert(data.message);
+                     console.log(data);
+                    if (data.success){
+                    
+                        alert(`${data.message}
+                            First Name: ${data.firstname}
+                            Last Name: ${data.lastname}
+                            Rank: ${data.Rank}
+                            Department: ${data.Department}
+                            email: ${data.email}`);
+                    }
+                    else{
+                        alert(data.message);
+
+                    }
+                
                 })
                 .catch(error => {
                     console.error("Error:", error);
@@ -594,7 +609,18 @@ if (enrollStudentForm) {
             })
                 .then(response => response.json())
                 .then(data => {
-                    alert(data.message);
+                    if (data.success){
+                        alert(`${data.message}
+                            First Name: ${data.firstname}
+                            Last Name: ${data.lastname}
+                            year: ${data.year}
+                            major: ${data.major}
+                            email: ${data.email}`);
+                    }
+                    else{
+                        alert(data.message);
+                    }
+
                 })
                 .catch(error => {
                     console.error("Error:", error);
