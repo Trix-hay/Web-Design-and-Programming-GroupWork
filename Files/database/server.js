@@ -233,7 +233,7 @@ app.get("/dropCourse", (req, res) => {
 
 // REGISTER COURSE -- Drew
 
-app.get("/registerCourse", (req, res) => {
+app.post("/registerCourse", (req, res) => {
 
 });
 
