@@ -7,15 +7,13 @@ const db = new sqlite3.Database("./courseRegistration.db")
 app.use(express.json());
 
 //get localhost:5678 to start by displaying the home page.
-/*
-Note from Maisee: I am not sure why I need the ".." included in the path to make it work. I will talk to Dr. Williamson about why this is happening and what we can do to fix it.
-app.use(express.static(path.join(__dirname, "public"))); 
-*/
+
 app.use(express.static(path.join(__dirname, "..", "public")));
 
 //we use POST for add pages because we are "posting" data to the database
 //later, we will use app.get to retrieve information (for register and drop course pages)
 
+//MAISEE
 app.get("/instructorSelectList", (req, res) => {
     db.all(
         "SELECT instructor_id, instructor_first_name, instructor_last_name FROM Instructors",
@@ -32,6 +30,7 @@ app.get("/instructorSelectList", (req, res) => {
     );
 });
 
+//MAISEE
 app.get("/studentSelectList", (req, res) => {
     db.all(
         "SELECT student_id, student_first_name, student_last_name FROM Students",
@@ -49,7 +48,7 @@ app.get("/studentSelectList", (req, res) => {
 });
 
 
-// courseSelectList route
+// BEATRICE courseSelectList route
 // gets the courses from the database
 app.get("/courseSelectList", (req, res) => {
     db.all(
@@ -71,7 +70,7 @@ app.get("/courseSelectList", (req, res) => {
 
 });
 
-// semesterSelectList Route
+// BEATRICE semesterSelectList Route
 //DISTINCT ensures that each combination of semester and year appears only once.
 app.get("/semesterSelectList", (req, res) => {
     db.all(
@@ -173,7 +172,7 @@ app.post("/addStudent", (req, res) => {
           message: "Student added successfully.",
           firstname: firstname,
           lastname: lastname,
-          year:year,
+          year: year,
           major: major,
           email: email
         });
@@ -214,7 +213,7 @@ app.post("/addInstructor", (req, res) => {
           message: "Instructor added successfully.",
           firstname: instructor_first_name,
           lastname: instructor_last_name,
-          Rank:instructor_rank,
+          Rank: instructor_rank,
           Department: instructor_dept,
           email: instructor_email
         });
@@ -370,8 +369,6 @@ app.get("/viewStudentsBySemester", (req, res) => {
         }
     );
 });
-
-    
 
 app.listen(5678, () => {
     console.log("Server running on port 5678.");
