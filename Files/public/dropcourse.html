@@ -1,77 +1,118 @@
 <!DOCTYPE html>
 
-<html lang = "en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="Drop Course" content="Allows users to drop a course.">
-        <link rel="stylesheet" href="../stylesheet.css">
-        <title>Course Registration: Drop Course</title>
-    </head>
+<html lang="en">
 
-    <body>
-        <header>
-            <a href="index.html"><h1>Course Registration System</h1></a>
-            <h2>Drop Course</h2>
-            <p>This page allows users to drop a course.</p>
-        </header>
+<head>
+    <meta charset="utf-8">
+    <meta name="Drop Course" content="Allows users to drop a course.">
+    <link rel="stylesheet" href="stylesheet.css">
+    <title>Course Registration: Drop Course</title>
+</head>
 
-        <nav>
+<body>
+    <header>
+        <a href="homepage.html">
+            <h1>Course Registration System</h1>
+        </a>
+        <h2>Drop Course</h2>
+        <p>This page allows users to drop a course.</p>
+    </header>
 
-            <a href="index.html">Home</a>
-            <a href="enrollstudent.html">Enroll Student</a>
-            <a href="addinstructor.html">Add Instructor</a>
-            <a href="addcourse.html">Add Course</a>
-            <a href="registercourse.html">Register Course</a>
-            <a href="dropcourse.html">Drop Course</a>
-            <a href="viewcourses.html">View Courses</a>
-            <a href="viewstudents.html">View Students</a>
-            <a href="userManual.html">User Manual</a>
-            <a href="programmerManual.html">Programmer Manual</a>
+    <nav>
 
-        </nav>
+        <a href="homepage.html">Home</a>
+        <a href="enrollstudent.html">Enroll Student</a>
+        <a href="addinstructor.html">Add Instructor</a>
+        <a href="addcourse.html">Add Course</a>
+        <a href="registercourse.html">Register Course</a>
+        <a href="dropcourse.html">Drop Course</a>
+        <a href="viewcourses.html">View Courses</a>
+        <a href="viewstudents.html">View Students</a>
+        <a href="userManual.html">User Manual</a>
+        <a href="programmerManual.html">Programmer Manual</a>
+
+    </nav>
 
     <main>
 
         <form id="dropCourseForm">
-            <label for="firstname">First Name:</label>
-            <input type="text" 
-                   name="firstname"  
-                   id="firstname">
+            <label for="student">Select Student:</label>
+            <select name="studentId" id="student">
+                <option value="">Select A Student</option>
+            </select>
             <br>
-            <label for="lastname">Last Name:</label>
-            <input type="text"
-                   name="lastname" 
-                   id="lastname">
+            <label for="course">Course:</label>
+            <select name="courseId" id="course">
+                <option value="">Select A Course</option>
+            </select>
             <br>
-            <label for="semester">Semester:</label>
-            <input type="text"
-                   name="semester"  
-                   id="semester">
-            <br>
-            <label for="courseprefix">Course Prefix:</label>
-            <input type="text"
-                   name="courseprefix"   
-                   id="courseprefix">
-            <br>
-            <label for="coursenumber">Course Number:</label>
-            <input type="text"
-                   name="coursenumber"  
-                   id="coursenumber">
-            <br>
-            <label for="coursesection">Course Section:</label>
-            <input type="text" 
-                   name="coursesection"  
-                   id="coursesection">
-            <br>
-            <button type="submit">Submit</button>
+            <button type="submit">Request Drop</button>
         </form>
 
     </main>
 
-        <footer>
+    <footer>
 
-        </footer>
+    </footer>
 
-        <script src="../validation.js"></script>
-    </body>
+    <script src="validation.js"></script>
+</body>
+<script>
+    const drop = document.getElementById("dropCourseForm");
+    fetch("/studentSelectList")
+        .then(response => response.json())
+        .then(res => {
+            const student = document.getElementById("student");
+            res.forEach(row => {
+                const option = document.createElement("option");
+                option.value = row.student_id;
+                option.textContent = row.student_first_name + " " + row.student_last_name;
+                student.appendChild(option);
+            });
+        });
+    fetch("/courseSelectList")
+        .then(response => response.json())
+        .then(res => {
+            const course = document.getElementById("course");
+            res.forEach(row => {
+                const option = document.createElement("option");
+                option.value = row.course_id;
+                option.textContent = row.course_prefix + " " + row.course_number + " " + row.course_section;
+                course.appendChild(option);
+            });
+        });
+    drop.addEventListener("change", function (event) { //change onclick
+        const student = document.getElementById("student");
+        //check if student selected 
+        fetch("/viewCoursesByStudent")
+        .then(response => response.json())
+        .then(res => {
+            const course = document.getElementById("course");
+            res.forEach(row => {
+                const option = document.createElement("option");
+                option.value = row.course_id;
+                option.textContent = row.course_prefix + " " + row.course_number + " " + row.course_section;
+                course.appendChild(option);
+            });
+        });
+    })
+    drop.addEventListener("submit", function (event) {
+        event.preventDefault();
+        console.log(JSON.stringify(event));
+        console.log(event.target.elements);
+
+        const response = fetch("/dropCourse", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ student_id: event.target.elements.student.value, course_id: event.target.elements.course.value })
+        }).then(response => response.json())
+            .then(res => {
+                alert(JSON.stringify(res.message))
+            });
+
+    });
+</script>
+
 </html>

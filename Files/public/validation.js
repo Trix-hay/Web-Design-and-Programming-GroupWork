@@ -227,7 +227,7 @@ if (addCourseForm) { //confirm the page has this specific form before running va
         } else {
             console.log("Success! All fields are valid. Now printing information.");
             e.preventDefault()
-            
+
             // determine which time to display based on what time select list is shown
             let selectedTime;
             if (!MWFTime.hidden) { //if the MWF select list is not hidden, it must be visible and thus has the time value we want
@@ -271,9 +271,9 @@ if (addCourseForm) { //confirm the page has this specific form before running va
             })
                 .then(response => response.json())
                 .then(displayMessage => {
-                    alert(displayMessage.message); 
+                    alert(displayMessage.message);
 
-            });
+                });
 
         }
 
@@ -361,28 +361,28 @@ if (addInstructorForm) {
         } else {
             // stop the form from submitting and refreshing the page
             e.preventDefault();
-        
+
             const instructorData = {
                 instructor_first_name: InstructorFirstName,
                 instructor_last_name: InstructorLastName,
                 instructor_dept: Department,
                 instructor_rank: Rank,
-                instructor_email:InstructorEmail
+                instructor_email: InstructorEmail
             };
             // send the instructor  information to the server
-            fetch("/addInstructor",{
+            fetch("/addInstructor", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify(instructorData)
             })
-            
+
                 .then(response => response.json())
                 .then(data => {
-                     console.log(data);
-                    if (data.success){
-                    
+                    console.log(data);
+                    if (data.success) {
+
                         alert(`${data.message}
                             First Name: ${data.firstname}
                             Last Name: ${data.lastname}
@@ -390,21 +390,21 @@ if (addInstructorForm) {
                             Department: ${data.Department}
                             email: ${data.email}`);
                     }
-                    else{
+                    else {
                         alert(data.message);
 
                     }
-                
+
                 })
                 .catch(error => {
                     console.error("Error:", error);
                     alert("An error occurred while adding the instructor. Please try again.");
                 });
-            }
+        }
     });
 }
 
-// -----DROP COURSE-----
+// -----DROP COURSE-----Drew
 
 if (dropCourseForm) {
     dropCourseForm.addEventListener("submit", function (event) {
@@ -414,14 +414,14 @@ if (dropCourseForm) {
         var errorMessage = "";
 
         const nameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-        const semRegex = /^(Spring|Summer|Fall) (202[6-9]|20[3-9][0-9]{3})$/;
+        // const semRegex = /^(Spring|Summer|Fall) (202[6-9]|20[3-9][0-9]{3})$/;
         const coursePreRegex = /^[A-Z]{3,4}$/;
         const courseNumRegex = /^[0-3][0-9]{2}$/;
         const courseSecRegex = /^[0-9]{2}$/;
 
         const firstname = event.target.elements.firstname.value;
         const lastname = event.target.elements.lastname.value;
-        const semester = event.target.elements.semester.value;
+        // const semester = event.target.elements.semester.value;
         const courseprefix = event.target.elements.courseprefix.value;
         const coursenumber = event.target.elements.coursenumber.value;
         const coursesection = event.target.elements.coursesection.value;
@@ -440,12 +440,12 @@ if (dropCourseForm) {
             errorMessage += "Error: last name does not match required format. The name must be a string with spaces, hyphens and apostrophes allowed.\n";
         }
 
-        if (!semester) {
-            errorMessage += "Error: semester is a required field.\n";
-        }
-        else if (!semRegex.test(semester)) {
-            errorMessage += "Error: semester does not match required format. The year should consist of 4 digits and can not be before 2026.\n";
-        }
+        // if (!semester) {
+        //     errorMessage += "Error: semester is a required field.\n";
+        // }
+        // else if (!semRegex.test(semester)) {
+        //     errorMessage += "Error: semester does not match required format. The year should consist of 4 digits and can not be before 2026.\n";
+        // }
 
         if (!courseprefix) {
             errorMessage += "Error: course prefix is a required field.\n";
@@ -470,15 +470,44 @@ if (dropCourseForm) {
 
         if (errorMessage.length > 0) {
             alert(errorMessage);
+            event.preventDefault();
         }
         else {
-            alert(
-                `First Name: ${firstname}
-                Last Name: ${lastname}
-                Semester and Year: ${semester}
-                Course: ${courseprefix + " " + coursenumber}
-                Course Section: ${coursesection}`
-            )
+            event.preventDefault();
+
+            const courseData = {
+                firstname: firstname,
+                lastname: lastname,
+                courseprefix: courseprefix,
+                coursenumber: coursenumber,
+                coursesection: coursesection
+            };
+
+            fetch("/dropCourse", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(courseData)
+            })
+                .then(response => response.json())
+                .then(res => {
+                    if (res.success) {
+                        alert(`${res.message}
+                            First Name: ${res.firstname}
+                            Last Name: ${res.lastname}
+                            Course: ${res.courseprefix + " " + res.coursenumber}
+                            Course Section: ${res.coursesection}`
+                        )
+                    }
+                    else {
+                        alert(res.message);
+                    }
+                })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Error Occurred Dropping the Course")
+            })
         }
     });
 }
@@ -573,7 +602,7 @@ if (enrollStudentForm) {
 
         // extra validation for student major length:
 
-        if ( major !== "" && (major.length < 3 || major.length > 50) ) {
+        if (major !== "" && (major.length < 3 || major.length > 50)) {
             failedMessage += "Error: major must be between 3 and 50 characters.\n";
             enrollStudentFormIsValid = false;
         }
@@ -598,9 +627,9 @@ if (enrollStudentForm) {
                 major: major,
                 email: email
             };
-        
+
             // send the student information to the server
-            fetch("/addStudent",{
+            fetch("/addStudent", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -609,7 +638,7 @@ if (enrollStudentForm) {
             })
                 .then(response => response.json())
                 .then(data => {
-                    if (data.success){
+                    if (data.success) {
                         alert(`${data.message}
                             First Name: ${data.firstname}
                             Last Name: ${data.lastname}
@@ -617,7 +646,7 @@ if (enrollStudentForm) {
                             major: ${data.major}
                             email: ${data.email}`);
                     }
-                    else{
+                    else {
                         alert(data.message);
                     }
 
@@ -626,11 +655,11 @@ if (enrollStudentForm) {
                     console.error("Error:", error);
                     alert("An error occurred while adding the student. Please try again.");
                 });
-            }
+        }
     });
 }
-         
-// -----REGISTER COURSE-----
+
+// -----REGISTER COURSE----- Drew
 if (registerCourseForm) {
     registerCourseForm.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -638,14 +667,14 @@ if (registerCourseForm) {
         var errorMessage = "";
 
         const nameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-        const semRegex = /^(Spring|Summer|Fall) (202[6-9]|20[3-9][0-9]{3})$/;
+        // const semRegex = /^(Spring|Summer|Fall) (202[6-9]|20[3-9][0-9]{3})$/;
         const coursePreRegex = /^[A-Z]{3,4}$/;
         const courseNumRegex = /^[0-3][0-9]{2}$/;
         const courseSecRegex = /^[0-9]{2}$/;
 
         const firstname = event.target.elements.firstname.value;
         const lastname = event.target.elements.lastname.value;
-        const semester = event.target.elements.semester.value;
+        // const semester = event.target.elements.semester.value;
         const courseprefix = event.target.elements.courseprefix.value;
         const coursenumber = event.target.elements.coursenumber.value;
         const coursesection = event.target.elements.coursesection.value;
@@ -664,12 +693,12 @@ if (registerCourseForm) {
             errorMessage += "Error: student last name does not match required format. The name must be a string with spaces, hyphens and apostrophes allowed.\n";
         }
 
-        if (!semester) {
-            errorMessage += "Error: semester is a required field.\n";
-        }
-        else if (!semRegex.test(semester)) {
-            errorMessage += "Error: semester does not match required format. The year should consist of 4 digits and can not be before 2026.\n";
-        }
+        // if (!semester) {
+        //     errorMessage += "Error: semester is a required field.\n";
+        // }
+        // else if (!semRegex.test(semester)) {
+        //     errorMessage += "Error: semester does not match required format. The year should consist of 4 digits and can not be before 2026.\n";
+        // }
 
         if (!courseprefix) {
             errorMessage += "Error: course prefix is a required field.\n";
@@ -694,159 +723,188 @@ if (registerCourseForm) {
 
         if (errorMessage.length > 0) {
             alert(errorMessage);
+            event.preventDefault();
         }
         else {
-            alert(
-                `First Name: ${firstname}
-                Last Name: ${lastname}
-                Semester and Year: ${semester}
-                Course: ${courseprefix + " " + coursenumber}
-                Course Section: ${coursesection}`
-            )
+            event.preventDefault();
+
+            const courseData = {
+                firstname: firstname,
+                lastname: lastname,
+                courseprefix: courseprefix,
+                coursenumber: coursenumber,
+                coursesection: coursesection
+            };
+
+            fetch("/dropCourse", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(courseData)
+            })
+                .then(response => response.json())
+                .then(res => {
+                    if (res.success) {
+                        alert(`${res.message}
+                            First Name: ${res.firstname}
+                            Last Name: ${res.lastname}
+                            Course: ${res.courseprefix + " " + res.coursenumber}
+                            Course Section: ${res.coursesection}`
+                        )
+                    }
+                    else {
+                        alert(res.message);
+                    }
+                })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Error Occurred Registering the Course")
+            })
         }
     });
 }
 
 if (viewStudentsForm) { // Beatrice
-    viewStudentsForm.addEventListener("change", function(e){
+    viewStudentsForm.addEventListener("change", function (e) {
 
-        if (e.target.value =="byCourse"){
+        if (e.target.value == "byCourse") {
             fetch("/courseSelectList")
-            .then(response => response.json())
-            .then(coursespopulation => {
-                const courseList = document.getElementById("courseList")
-                courseList.innerHTML ='<option value="">Select a course</option>'; // this removes all previously added options and restores the original placeholder
-                coursespopulation.forEach(course=> {
-                    const option = document.createElement("option")
-                    option.value = course.course_id;
-                    option.textContent = course.course_prefix + " " + course.course_number + " " + "- Section" + course.course_section + " " + course.course_semester + " " + course.course_year;
-                    courseList.appendChild(option);
+                .then(response => response.json())
+                .then(coursespopulation => {
+                    const courseList = document.getElementById("courseList")
+                    courseList.innerHTML = '<option value="">Select a course</option>'; // this removes all previously added options and restores the original placeholder
+                    coursespopulation.forEach(course => {
+                        const option = document.createElement("option")
+                        option.value = course.course_id;
+                        option.textContent = course.course_prefix + " " + course.course_number + " " + "- Section" + course.course_section + " " + course.course_semester + " " + course.course_year;
+                        courseList.appendChild(option);
 
-                })
+                    })
 
-            });
+                });
 
             document.getElementById("courseSelection").hidden = false;
             document.getElementById("semesterSelection").hidden = true;
-            
+
         }
-        else if (e.target.value =="bySemester"){
+        else if (e.target.value == "bySemester") {
             fetch("/semesterSelectList")
-            .then(response => response.json())
-            .then(semesterpopulation => {
-                const semesterList = document.getElementById("semesterList")
-                semesterList.innerHTML ='<option value="">Select a semester</option>'; // this removes all previously added options and restores the original placeholder
-                semesterpopulation.forEach(semester=> {
-                    const option = document.createElement("option")
-                    option.value = semester.course_semester + "|" + semester.course_year
-                    option.textContent = semester.course_semester + " " + semester.course_year;
-                    semesterList.appendChild(option);
+                .then(response => response.json())
+                .then(semesterpopulation => {
+                    const semesterList = document.getElementById("semesterList")
+                    semesterList.innerHTML = '<option value="">Select a semester</option>'; // this removes all previously added options and restores the original placeholder
+                    semesterpopulation.forEach(semester => {
+                        const option = document.createElement("option")
+                        option.value = semester.course_semester + "|" + semester.course_year
+                        option.textContent = semester.course_semester + " " + semester.course_year;
+                        semesterList.appendChild(option);
 
-                })
+                    })
 
-            });
+                });
             document.getElementById("semesterSelection").hidden = false;
             document.getElementById("courseSelection").hidden = true;
         }
 
     });
     // what happens when a course or semester is selected
-    viewStudentsForm.addEventListener("change",function(e){
-        if (e.target.type =="radio"){
-            document.getElementById("studentResults").innerHTML ="";
+    viewStudentsForm.addEventListener("change", function (e) {
+        if (e.target.type == "radio") {
+            document.getElementById("studentResults").innerHTML = "";
         }
-        
-        if (e.target.id == "courseList"){
+
+        if (e.target.id == "courseList") {
             const courseID = document.getElementById("courseList").value;
-            if (courseID ==""){
-                document.getElementById("studentResults").innerHTML ="";
+            if (courseID == "") {
+                document.getElementById("studentResults").innerHTML = "";
                 return;
             }
             fetch("/viewStudentsByCourse?course_id=" + courseID) // get the courseid
-            .then(response => response.json())
-            .then(students => {
-                const studentResults = document.getElementById("studentResults")
-                studentResults.innerHTML = "";
-                if(students.length == 0){
-                   studentResults.textContent = "No students registered in this course."
-                   return;
-                }
-                const table = document.createElement("table");
-                const thead =document.createElement("thead");
-                const headerrow = document.createElement("tr");
-                const headers = ["First Name", "Last Name", "Year", "Major", "Email"];
-                headers.forEach(header =>{
-                    const th = document.createElement("th");
-                    th.textContent=header;
-                    headerrow.appendChild(th);
-                });
-                thead.appendChild(headerrow);
-                table.appendChild(thead);
-                const tbody = document.createElement("tbody");
-                students.forEach(student => {
-                    const row = document.createElement("tr");
-                    const studentData =[student.student_first_name, student.student_last_name, student.student_year, student.student_major, student.student_email];
-                    studentData.forEach(data =>{
-                        const td = document.createElement("td");
-                        td.textContent = data;
-                        row.appendChild(td);
+                .then(response => response.json())
+                .then(students => {
+                    const studentResults = document.getElementById("studentResults")
+                    studentResults.innerHTML = "";
+                    if (students.length == 0) {
+                        studentResults.textContent = "No students registered in this course."
+                        return;
+                    }
+                    const table = document.createElement("table");
+                    const thead = document.createElement("thead");
+                    const headerrow = document.createElement("tr");
+                    const headers = ["First Name", "Last Name", "Year", "Major", "Email"];
+                    headers.forEach(header => {
+                        const th = document.createElement("th");
+                        th.textContent = header;
+                        headerrow.appendChild(th);
                     });
-                    tbody.appendChild(row);
+                    thead.appendChild(headerrow);
+                    table.appendChild(thead);
+                    const tbody = document.createElement("tbody");
+                    students.forEach(student => {
+                        const row = document.createElement("tr");
+                        const studentData = [student.student_first_name, student.student_last_name, student.student_year, student.student_major, student.student_email];
+                        studentData.forEach(data => {
+                            const td = document.createElement("td");
+                            td.textContent = data;
+                            row.appendChild(td);
+                        });
+                        tbody.appendChild(row);
+
+                    });
+                    table.appendChild(tbody);
+                    studentResults.appendChild(table);
 
                 });
-                table.appendChild(tbody);
-                studentResults.appendChild(table);
-                
-            });
 
         }
-          else if(e.target.id == "semesterList"){ // when the user selects by semester
+        else if (e.target.id == "semesterList") { // when the user selects by semester
             const selectedSemester = document.getElementById("semesterList").value;  // gets the semester value
-            if (selectedSemester ==""){
-                document.getElementById("studentResults").innerHTML="";
+            if (selectedSemester == "") {
+                document.getElementById("studentResults").innerHTML = "";
                 return;
             }
-            const semesterData =selectedSemester.split("|"); // this separates the semester and year.
+            const semesterData = selectedSemester.split("|"); // this separates the semester and year.
             const semester = semesterData[0]; // gets the semester
             const year = semesterData[1]; // gets the year
-            fetch("/viewStudentsBySemester?semester=" + semester + "&year=" + year )
-            .then(response => response.json())
-            .then(students => {
-                const studentResults = document.getElementById("studentResults")
-                studentResults.innerHTML = "";
-                if(students.length == 0){
-                   alert("No students registered in this semester and year.")
-                   return;
-                }
-                const table = document.createElement("table");
-                const thead =document.createElement("thead");
-                const headerrow = document.createElement("tr");
-                const headers = ["First Name", "Last Name", "Year", "Major", "Email" ,"Course", "Section"];
-                 headers.forEach(header =>{
-                    const th = document.createElement("th");
-                    th.textContent=header;
-                    headerrow.appendChild(th);
-                });
-                thead.appendChild(headerrow);
-                table.appendChild(thead);
-                const tbody = document.createElement("tbody");
-                students.forEach(student => {
-                    const row = document.createElement("tr");
-                    const studentData =[student.student_first_name, student.student_last_name, student.student_year, student.student_major, student.student_email, student.course_prefix +" " + student.course_number,student.course_section];
-                    studentData.forEach(data =>{
-                        const td = document.createElement("td");
-                        td.textContent = data;
-                        row.appendChild(td);
+            fetch("/viewStudentsBySemester?semester=" + semester + "&year=" + year)
+                .then(response => response.json())
+                .then(students => {
+                    const studentResults = document.getElementById("studentResults")
+                    studentResults.innerHTML = "";
+                    if (students.length == 0) {
+                        alert("No students registered in this semester and year.")
+                        return;
+                    }
+                    const table = document.createElement("table");
+                    const thead = document.createElement("thead");
+                    const headerrow = document.createElement("tr");
+                    const headers = ["First Name", "Last Name", "Year", "Major", "Email", "Course", "Section"];
+                    headers.forEach(header => {
+                        const th = document.createElement("th");
+                        th.textContent = header;
+                        headerrow.appendChild(th);
                     });
-                    tbody.appendChild(row);
+                    thead.appendChild(headerrow);
+                    table.appendChild(thead);
+                    const tbody = document.createElement("tbody");
+                    students.forEach(student => {
+                        const row = document.createElement("tr");
+                        const studentData = [student.student_first_name, student.student_last_name, student.student_year, student.student_major, student.student_email, student.course_prefix + " " + student.course_number, student.course_section];
+                        studentData.forEach(data => {
+                            const td = document.createElement("td");
+                            td.textContent = data;
+                            row.appendChild(td);
+                        });
+                        tbody.appendChild(row);
+
+                    });
+                    table.appendChild(tbody);
+                    studentResults.appendChild(table); // put the results in the bigger table
 
                 });
-                table.appendChild(tbody);
-                studentResults.appendChild(table); // put the results in the bigger table
-                
-            });
 
-        }  
+        }
     });
 }
 
@@ -870,214 +928,214 @@ if (viewCoursesForm) { // Maisee
         if (e.target.value == "byStudent") {
 
             fetch("/studentSelectList")
-            .then(response => response.json())
-            .then(studentListPopulation => {
+                .then(response => response.json())
+                .then(studentListPopulation => {
 
-                const selectListDiv = document.createElement("div");
-                selectListDiv.id = "viewCourseSelectList";
-                viewCoursesForm.appendChild(selectListDiv);
+                    const selectListDiv = document.createElement("div");
+                    selectListDiv.id = "viewCourseSelectList";
+                    viewCoursesForm.appendChild(selectListDiv);
 
-                const studentSelectListLabel = document.createElement("label");
-                studentSelectListLabel.htmlFor = "StudentName";
-                studentSelectListLabel.textContent = "Student: "
-                selectListDiv.appendChild(studentSelectListLabel);
-                
-                const studentSelectList = document.createElement("select");
-                studentSelectList.name = "StudentName";
-                studentSelectList.id = "StudentName";
-                selectListDiv.appendChild(studentSelectList);
+                    const studentSelectListLabel = document.createElement("label");
+                    studentSelectListLabel.htmlFor = "StudentName";
+                    studentSelectListLabel.textContent = "Student: "
+                    selectListDiv.appendChild(studentSelectListLabel);
 
-                const studentSelectListInitialOption = document.createElement("option");
-                studentSelectListInitialOption.textContent = "Select a student...";
-                studentSelectList.appendChild(studentSelectListInitialOption);
-                
-                studentListPopulation.forEach(student => { // get all students, then create and populate select list with every student in DB
-                    const option = document.createElement("option");
-                    option.value = student.student_id;
-                    option.textContent = student.student_first_name + " " + student.student_last_name;
-                    studentSelectList.appendChild(option);
-                });
+                    const studentSelectList = document.createElement("select");
+                    studentSelectList.name = "StudentName";
+                    studentSelectList.id = "StudentName";
+                    selectListDiv.appendChild(studentSelectList);
 
-                studentSelectList.addEventListener("change", function (e) {
-                    console.log("Student selected: ", e.target.value);
-                    if (document.getElementById("viewCoursesTable")) {
-                    
-                        document.getElementById("viewCoursesTable").remove(); //possibly change to hidden?
-                    }
+                    const studentSelectListInitialOption = document.createElement("option");
+                    studentSelectListInitialOption.textContent = "Select a student...";
+                    studentSelectList.appendChild(studentSelectListInitialOption);
 
-                    const studentId = e.target.value;
-                    console.log(studentId);
-                    fetch("/viewCoursesByStudent?studentId=" + studentId) // send studentId in the URL since server is set up with app.get for this route
-                    .then(response => response.json())
-                    .then(courses => {
-                        console.log(courses);
-                        if (courses.length == 0) {
-                            console.log("No courses registered for this student.");
-                            alert("No courses registered for this student.");
+                    studentListPopulation.forEach(student => { // get all students, then create and populate select list with every student in DB
+                        const option = document.createElement("option");
+                        option.value = student.student_id;
+                        option.textContent = student.student_first_name + " " + student.student_last_name;
+                        studentSelectList.appendChild(option);
+                    });
+
+                    studentSelectList.addEventListener("change", function (e) {
+                        console.log("Student selected: ", e.target.value);
+                        if (document.getElementById("viewCoursesTable")) {
+
+                            document.getElementById("viewCoursesTable").remove(); //possibly change to hidden?
                         }
-                        else {
-                        //define constants (overarching container, aka table div tag. use a neutral name so we can hide it if radio button is changed)
-                            const tableDiv = document.createElement("div");
-                            const main = document.querySelector("main");
-                            tableDiv.id = "viewCoursesTable";
-                            console.log("Created table div.");
-                            main.appendChild(tableDiv);
 
-                            const table = document.createElement("table");
-                            const tableBody = document.createElement("tbody");
-                            const tHead = document.createElement("thead");
-                            const tHeadRow = document.createElement("tr");
-
-                            const columnNames = Object.keys(courses[0]); // get all the property names
-
-                            for (let i = 0; i < columnNames.length; i++) {
-                                const tHeadData = document.createElement("th");
-                                tHeadData.textContent = columnNames[i]
-                                    .replaceAll("_", " ") //replace the underscores in the names with spaces
-                                    .replace(/\b\w/g, char => char.toUpperCase()); // use RegEx that identifies the first character in each word to change to capital letter
-                                tHeadRow.appendChild(tHeadData);
-                            }
-
-                            console.log("Table head cells appended to table head.");
-
-                            courses.forEach(course => { //create a row for every student, append every row to tbody
-                                
-                                const tableRow = document.createElement("tr");
-                                tableBody.appendChild(tableRow);
-                                console.log("Table row appended to table body.");
-                                
-                                for (let i = 0; i < columnNames.length; i++) {
-                                    const tData = document.createElement("td");
-                                    tData.textContent = course[columnNames[i]]; // explain more
-                                    tableRow.appendChild(tData);
-                                    console.log("Data appended to table row.");
+                        const studentId = e.target.value;
+                        console.log(studentId);
+                        fetch("/viewCoursesByStudent?studentId=" + studentId) // send studentId in the URL since server is set up with app.get for this route
+                            .then(response => response.json())
+                            .then(courses => {
+                                console.log(courses);
+                                if (courses.length == 0) {
+                                    console.log("No courses registered for this student.");
+                                    alert("No courses registered for this student.");
                                 }
+                                else {
+                                    //define constants (overarching container, aka table div tag. use a neutral name so we can hide it if radio button is changed)
+                                    const tableDiv = document.createElement("div");
+                                    const main = document.querySelector("main");
+                                    tableDiv.id = "viewCoursesTable";
+                                    console.log("Created table div.");
+                                    main.appendChild(tableDiv);
+
+                                    const table = document.createElement("table");
+                                    const tableBody = document.createElement("tbody");
+                                    const tHead = document.createElement("thead");
+                                    const tHeadRow = document.createElement("tr");
+
+                                    const columnNames = Object.keys(courses[0]); // get all the property names
+
+                                    for (let i = 0; i < columnNames.length; i++) {
+                                        const tHeadData = document.createElement("th");
+                                        tHeadData.textContent = columnNames[i]
+                                            .replaceAll("_", " ") //replace the underscores in the names with spaces
+                                            .replace(/\b\w/g, char => char.toUpperCase()); // use RegEx that identifies the first character in each word to change to capital letter
+                                        tHeadRow.appendChild(tHeadData);
+                                    }
+
+                                    console.log("Table head cells appended to table head.");
+
+                                    courses.forEach(course => { //create a row for every student, append every row to tbody
+
+                                        const tableRow = document.createElement("tr");
+                                        tableBody.appendChild(tableRow);
+                                        console.log("Table row appended to table body.");
+
+                                        for (let i = 0; i < columnNames.length; i++) {
+                                            const tData = document.createElement("td");
+                                            tData.textContent = course[columnNames[i]]; // explain more
+                                            tableRow.appendChild(tData);
+                                            console.log("Data appended to table row.");
+                                        }
+                                    });
+
+                                    table.appendChild(tableBody);
+                                    console.log("Table body appended to table.");
+
+                                    tHead.appendChild(tHeadRow);
+                                    console.log("Table header row appended to table head.");
+
+                                    table.appendChild(tHead);
+                                    console.log("Table head appended to table.");
+
+                                    tableDiv.appendChild(table);
+                                    console.log("Table is appended to table div.");
+                                }
+
                             });
-
-                            table.appendChild(tableBody);
-                            console.log("Table body appended to table.");
-
-                            tHead.appendChild(tHeadRow);
-                            console.log("Table header row appended to table head.");
-
-                            table.appendChild(tHead);
-                            console.log("Table head appended to table.");
-                            
-                            tableDiv.appendChild(table);
-                            console.log("Table is appended to table div.");
-                        }
-                        
                     });
                 });
-            }); 
         }
-        
+
 
         //11/27: Maisee to pick up here, will transfer logic from student and change variables/references as needed.
         else if (e.target.value == "byInstructor") {
             console.log("By Instructor selected.");
 
             fetch("/instructorSelectList")
-            .then(response => response.json())
-            .then(instructorListPopulation => {
+                .then(response => response.json())
+                .then(instructorListPopulation => {
 
-                const selectListDiv = document.createElement("div");
-                selectListDiv.id = "viewCourseSelectList";
-                viewCoursesForm.appendChild(selectListDiv);
+                    const selectListDiv = document.createElement("div");
+                    selectListDiv.id = "viewCourseSelectList";
+                    viewCoursesForm.appendChild(selectListDiv);
 
-                console.log("Instructor list being populated.");
-                const instructorSelectListLabel = document.createElement("label");
-                instructorSelectListLabel.htmlFor = "InstructorName";
-                instructorSelectListLabel.textContent = "Instructor: "
-                selectListDiv.appendChild(instructorSelectListLabel);
+                    console.log("Instructor list being populated.");
+                    const instructorSelectListLabel = document.createElement("label");
+                    instructorSelectListLabel.htmlFor = "InstructorName";
+                    instructorSelectListLabel.textContent = "Instructor: "
+                    selectListDiv.appendChild(instructorSelectListLabel);
 
-                const instructorSelectList = document.createElement("select");
-                instructorSelectList.name = "InstructorName";
-                instructorSelectList.id = "InstructorName";
-                selectListDiv.appendChild(instructorSelectList);
+                    const instructorSelectList = document.createElement("select");
+                    instructorSelectList.name = "InstructorName";
+                    instructorSelectList.id = "InstructorName";
+                    selectListDiv.appendChild(instructorSelectList);
 
-                const instructorSelectListInitialOption = document.createElement("option");
-                instructorSelectListInitialOption.textContent = "Select an instructor...";
-                instructorSelectList.appendChild(instructorSelectListInitialOption);
-                
-                instructorListPopulation.forEach(instructor => {
-                    const option = document.createElement("option");
-                    option.value = instructor.instructor_id;
-                    option.textContent = instructor.instructor_first_name + " " + instructor.instructor_last_name;
-                    instructorSelectList.appendChild(option);
-                });
+                    const instructorSelectListInitialOption = document.createElement("option");
+                    instructorSelectListInitialOption.textContent = "Select an instructor...";
+                    instructorSelectList.appendChild(instructorSelectListInitialOption);
 
-                instructorSelectList.addEventListener("change", function (e) {
-                    console.log("Instructor selected: ", e.target.value);
-                    if (document.getElementById("viewCoursesTable")) {
-                    
-                        document.getElementById("viewCoursesTable").remove(); //possibly change to hidden?
-                    }
+                    instructorListPopulation.forEach(instructor => {
+                        const option = document.createElement("option");
+                        option.value = instructor.instructor_id;
+                        option.textContent = instructor.instructor_first_name + " " + instructor.instructor_last_name;
+                        instructorSelectList.appendChild(option);
+                    });
 
-                    const instructorId = e.target.value;
-                    console.log(instructorId);
-                    fetch("/viewCoursesByInstructor?instructorId=" + instructorId) // send instructorId in the URL since server is set up with app.get for this route
-                    .then(response => response.json())
-                    .then(courses => {
-                        console.log(courses);
-                        if (courses.length == 0) {
-                            console.log("No courses taught by this instructor.");
-                            alert("No courses taught by this instructor.");
+                    instructorSelectList.addEventListener("change", function (e) {
+                        console.log("Instructor selected: ", e.target.value);
+                        if (document.getElementById("viewCoursesTable")) {
+
+                            document.getElementById("viewCoursesTable").remove(); //possibly change to hidden?
                         }
-                        else {
-                        //define constants (overarching container, aka table div tag. use a neutral name so we can hide it if radio button is changed)
-                            const tableDiv = document.createElement("div");
-                            const main = document.querySelector("main");
-                            tableDiv.id = "viewCoursesTable";
-                            console.log("Created table div.");
-                            main.appendChild(tableDiv);
 
-                            const table = document.createElement("table");
-                            const tableBody = document.createElement("tbody");
-                            const tHead = document.createElement("thead");
-                            const tHeadRow = document.createElement("tr");
+                        const instructorId = e.target.value;
+                        console.log(instructorId);
+                        fetch("/viewCoursesByInstructor?instructorId=" + instructorId) // send instructorId in the URL since server is set up with app.get for this route
+                            .then(response => response.json())
+                            .then(courses => {
+                                console.log(courses);
+                                if (courses.length == 0) {
+                                    console.log("No courses taught by this instructor.");
+                                    alert("No courses taught by this instructor.");
+                                }
+                                else {
+                                    //define constants (overarching container, aka table div tag. use a neutral name so we can hide it if radio button is changed)
+                                    const tableDiv = document.createElement("div");
+                                    const main = document.querySelector("main");
+                                    tableDiv.id = "viewCoursesTable";
+                                    console.log("Created table div.");
+                                    main.appendChild(tableDiv);
 
-                            const columnNames = Object.keys(courses[0]); // get all the property names
+                                    const table = document.createElement("table");
+                                    const tableBody = document.createElement("tbody");
+                                    const tHead = document.createElement("thead");
+                                    const tHeadRow = document.createElement("tr");
 
-                            for (let i = 0; i < columnNames.length; i++) {
-                                const tHeadData = document.createElement("th");
-                                tHeadData.textContent = columnNames[i]
-                                    .replaceAll("_", " ") //replace the underscores in the names with spaces
-                                    .replace(/\b\w/g, char => char.toUpperCase()); // use RegEx that identifies the first character in each word to change to capital letter
-                                tHeadRow.appendChild(tHeadData);
-                            }
+                                    const columnNames = Object.keys(courses[0]); // get all the property names
 
-                            console.log("Table head cells appended to table head.");
+                                    for (let i = 0; i < columnNames.length; i++) {
+                                        const tHeadData = document.createElement("th");
+                                        tHeadData.textContent = columnNames[i]
+                                            .replaceAll("_", " ") //replace the underscores in the names with spaces
+                                            .replace(/\b\w/g, char => char.toUpperCase()); // use RegEx that identifies the first character in each word to change to capital letter
+                                        tHeadRow.appendChild(tHeadData);
+                                    }
 
-                            courses.forEach(course => { //create a row for every student, append every row to tbody
-                                
-                                const tableRow = document.createElement("tr");
-                                tableBody.appendChild(tableRow);
-                                console.log("Table row appended to table body.");
-                                
-                                for (let i = 0; i < columnNames.length; i++) {
-                                    const tData = document.createElement("td");
-                                    tData.textContent = course[columnNames[i]]; // explain more
-                                    tableRow.appendChild(tData);
-                                    console.log("Data appended to table row.");
+                                    console.log("Table head cells appended to table head.");
+
+                                    courses.forEach(course => { //create a row for every student, append every row to tbody
+
+                                        const tableRow = document.createElement("tr");
+                                        tableBody.appendChild(tableRow);
+                                        console.log("Table row appended to table body.");
+
+                                        for (let i = 0; i < columnNames.length; i++) {
+                                            const tData = document.createElement("td");
+                                            tData.textContent = course[columnNames[i]]; // explain more
+                                            tableRow.appendChild(tData);
+                                            console.log("Data appended to table row.");
+                                        }
+                                    });
+
+                                    table.appendChild(tableBody);
+                                    console.log("Table body appended to table.");
+
+                                    tHead.appendChild(tHeadRow);
+                                    console.log("Table header row appended to table head.");
+
+                                    table.appendChild(tHead);
+                                    console.log("Table head appended to table.");
+
+                                    tableDiv.appendChild(table);
+                                    console.log("Table is appended to table div.");
                                 }
                             });
-
-                            table.appendChild(tableBody);
-                            console.log("Table body appended to table.");
-
-                            tHead.appendChild(tHeadRow);
-                            console.log("Table header row appended to table head.");
-
-                            table.appendChild(tHead);
-                            console.log("Table head appended to table.");
-                            
-                            tableDiv.appendChild(table);
-                            console.log("Table is appended to table div.");
-                        } 
                     });
-                });                
-            });
+                });
         }
     });
 }
