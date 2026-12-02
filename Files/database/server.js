@@ -55,17 +55,17 @@ app.get("/courseSelectList", (req, res) => {
         `SELECT course_id, course_prefix,course_number,course_section,course_semester, course_year
         FROM Courses`,
         [],
-        (err, rows)=> {
-            if (err){
-                res.status(500).json({error: err.message});
+        (err, rows) => {
+            if (err) {
+                res.status(500).json({ error: err.message });
                 console.log("error getting the courses");
 
             }
-            else{
+            else {
                 res.json(rows);
             }
         }
-       
+
     );
 
 });
@@ -77,17 +77,17 @@ app.get("/semesterSelectList", (req, res) => {
         `SELECT DISTINCT course_semester, course_year
         FROM Courses`,
         [],
-        (err, rows)=> {
-            if (err){
-                res.status(500).json({error: err.message});
+        (err, rows) => {
+            if (err) {
+                res.status(500).json({ error: err.message });
                 console.log("error getting the courses");
 
             }
-            else{
+            else {
                 res.json(rows);
             }
         }
-       
+
     );
 
 });
@@ -123,7 +123,7 @@ app.post("/addCourse", (req, res) => {
             courseName, room, daysOffered, selectedTime, creditHours, enrollmentCap, instructorId
         ],
 
-        function(err) {
+        function (err) {
             //return JSON response
             if (err) {
                 console.log(err);
@@ -143,44 +143,44 @@ app.post("/addCourse", (req, res) => {
 // ADD STUDENT -- Beatrice
 
 app.post("/addStudent", (req, res) => {
-  // get information sent from validation.js
-  const firstname = req.body.firstname;
-  const lastname = req.body.lastname;
-  const year = req.body.year;
-  const major = req.body.major;
-  const email = req.body.email;
+    // get information sent from validation.js
+    const firstname = req.body.firstname;
+    const lastname = req.body.lastname;
+    const year = req.body.year;
+    const major = req.body.major;
+    const email = req.body.email;
 
-  // Insert the information into the Students table
-  db.run(
-    `INSERT INTO Students
+    // Insert the information into the Students table
+    db.run(
+        `INSERT INTO Students
     (student_first_name, student_last_name, student_year,student_major, student_email)
     VALUES (?, ?, ?, ?, ?)`,
-    [firstname, lastname, year, major, email],
+        [firstname, lastname, year, major, email],
 
-    function(err) {
-      if (err){
-        console.log(err.message);
+        function (err) {
+            if (err) {
+                console.log(err.message);
 
-        return res.status(500).json({
-          success: false,
-          message: "Error adding student to the database."
-        });
-      }
-      else{
-        res.status(201).json({
-          success: true,
-          message: "Student added successfully.",
-          firstname: firstname,
-          lastname: lastname,
-          year: year,
-          major: major,
-          email: email
-        });
+                return res.status(500).json({
+                    success: false,
+                    message: "Error adding student to the database."
+                });
+            }
+            else {
+                res.status(201).json({
+                    success: true,
+                    message: "Student added successfully.",
+                    firstname: firstname,
+                    lastname: lastname,
+                    year: year,
+                    major: major,
+                    email: email
+                });
 
-        console.log("Student added successfully.");
-      }
-    }
-  );
+                console.log("Student added successfully.");
+            }
+        }
+    );
 });
 
 // ADD INSTRUCTOR -- Beatrice
@@ -198,43 +198,112 @@ app.post("/addInstructor", (req, res) => {
         (instructor_first_name, instructor_last_name,instructor_dept, instructor_rank, instructor_email)
         VALUES(?,?,?,?,?)`,
         [instructor_first_name, instructor_last_name, instructor_dept, instructor_rank, instructor_email],
-        
-        function(err){
-            if (err){
+
+        function (err) {
+            if (err) {
                 console.log(err.message);
                 return res.status(500).json({
-          success: false,
-          message: "Error adding instructor to the database."
-        });
-      }
-     else{
-        res.status(201).json({
-          success: true,
-          message: "Instructor added successfully.",
-          firstname: instructor_first_name,
-          lastname: instructor_last_name,
-          Rank: instructor_rank,
-          Department: instructor_dept,
-          email: instructor_email
-        });
+                    success: false,
+                    message: "Error adding instructor to the database."
+                });
+            }
+            else {
+                res.status(201).json({
+                    success: true,
+                    message: "Instructor added successfully.",
+                    firstname: instructor_first_name,
+                    lastname: instructor_last_name,
+                    Rank: instructor_rank,
+                    Department: instructor_dept,
+                    email: instructor_email
+                });
 
-        console.log("Instructor added successfully.");
-      }
-    }
+                console.log("Instructor added successfully.");
+            }
+        }
 
-  );
+    );
 });
 
 // DROP COURSE -- Drew
 
-app.get("/dropCourse", (req, res) => {
+app.post("/dropCourse", (req, res) => {
+    var student_id = req.body.student_id;
+    var course_id = req.body.course_id;
+    db.run(
+        `DELETE FROM Registration 
+        WHERE student_id = ? AND course_id = ?`,
+        [student_id, course_id],
+        function (err) {
+            if (err) {
+                console.error("Database Error")
+                return res.status(500).json({
+                    success: false,
+                    message: "Cannot Delete Registration"
+                });
+            }
 
+            console.log(this.changes);
+
+            if (this.changes === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Registration Not Found"
+                });
+            }
+
+            return res.status(201).json({
+                success: true,
+                message: "Registration Deleted successfully.",
+                student_id: student_id,
+                course_id: course_id,
+            });
+        }
+    );          
 });
-
 // REGISTER COURSE -- Drew
 
 app.post("/registerCourse", (req, res) => {
+    var student_id = req.body.student_id;
+    var course_id = req.body.course_id;
+    db.get(`SELECT COUNT(*) AS count FROM Registration WHERE student_id = ${student_id} AND course_id = ${course_id}`, [], (err, row) => {
+        if (err) {
+            console.error(err.message);
+            return;
+        }
 
+        if (row.count !== 0) {
+            return res.status(500).json({
+                success: false,
+                message: "Student already registered for course."
+            });
+        }
+        else {
+            db.run(
+                `INSERT INTO Registration
+                (student_id, course_id)
+                VALUES (?, ?)`,
+                [student_id, course_id],
+
+                function (err) {
+                    if (err) {
+                        return res.status(500).json({
+                            success: false,
+                            message: "Error adding course registration."
+                        });
+                    }
+                    else {
+                        return res.status(201).json({
+                            success: true,
+                            message: "Registration added successfully.",
+                            student_id: student_id,
+                            course_id: course_id,
+                        });
+                    }
+                }
+            );
+        }
+    });
 });
 
 // VIEW COURSES -- Maisee
@@ -251,7 +320,7 @@ app.get("/viewCoursesByStudent", (req, res) => {
         INNER JOIN Registration ON Courses.course_id = Registration.course_id
         WHERE Registration.student_id = ?;`,
         [studentId],
-        
+
         //2. Send response as JSON
         (err, rows) => {
             if (err) {
@@ -317,10 +386,10 @@ app.get("/viewStudentsByCourse", (req, res) => {
         WHERE Courses.course_id = ?`,
         [courseId],
 
-        (err,rows) => {
-            if (err){
+        (err, rows) => {
+            if (err) {
                 return res.status(500).json({
-                    error:err.message
+                    error: err.message
                 });
                 console.log("Error with getting information to view students by course.");
             }
@@ -358,10 +427,10 @@ app.get("/viewStudentsBySemester", (req, res) => {
         AND Courses.course_year = ?`,
         [semester, year],
 
-        (err,rows) => {
-            if (err){
+        (err, rows) => {
+            if (err) {
                 return res.status(500).json({
-                    error:err.message
+                    error: err.message
                 });
                 console.log("Error with getting information to view studnets by semester.");
             }
