@@ -6,7 +6,10 @@
         <meta name="Programmer Manual" content="Provides all information necessary for programmers that have never seen this code
 before.">
         <title>Course Registration Program Manual</title>
-        <link rel="stylesheet" href="../stylesheet.css">
+        <link rel="stylesheet" href="stylesheet.css">
+        
+        <!--<link rel="stylesheet" href="../stylesheet.css">-->
+        
     </head>
     <body>
         <header>
@@ -43,23 +46,46 @@ before.">
             <a href="#file-organization">File Organization</a>
             <a href="#form-elements">Form Elements</a>
             <a href="#functions">Functions</a>
+            <a href="#database-schema">Database Schema</a>
+            <a href="#express-routes">Express Routes</a>
             </nav>  
 
-            <h2 id="overview"> Overview of the Course Registration System</h2>
-            <p>The Course Registration System is a web application designed to
-                 automate the process of managing student course registration. The system is structured to allow users to add students, instructors, and courses through Web forms.
-                Users will also be able to register students for courses and drop students from courses.
-                The web interface is implemented using HTML and CSS. The HTML pages provide the structure of the application 
-                and contain the forms and input elements used to collect information. Each form element is assigned 
-                a unique id attribute so that the elements can be referenced by JavaScript and other application components in later modules. CSS is used to provide a 
-                consistent layout and visual style across the Web pages.
-                The complete application is designed to use JavaScript, Node.js, and Express for application and server-side functionality and SQLite for database storage. The database will store information associated with students, instructors, courses, and course registrations. 
-                In Module 1, the primary focus was creating the Web interface, so the HTML forms were created, but did not yet perform database operations or other application functionalities.
-                The application is divided into multiple HTML pages, where each page is responsible for a specific part of the course registration process. 
-                The pages share a consistent layout and navigation structure so that users and developers can move between the different components of the system.
-                In module 2, the forms focus on validating user input with JavaScript. All required fields must be entered by the user, and most fields enforce a required pattern. If the pattern is not satisfied, an error message is displayed on the page.
-                Once the user enters all fields correctly, their answers are displayed back to them in a pop-up message.
+            <h2 id="overview">Overview of the Course Registration System</h2>
+
+            <p>
+                The Course Registration System is a web application designed
+                to automate the process of managing student course registration.
+                The system allows users to add students, instructors, and
+                courses, register students for courses, drop courses, and
+                view student and course information.
             </p>
+
+            <p>
+                The front end of the application is implemented using HTML,
+                CSS, and JavaScript. HTML provides the structure of the web
+                pages, CSS provides a consistent layout and visual style,
+                and JavaScript handles input validation, event handling,
+                dynamic content, and communication with the server.
+            </p>
+
+            <p>
+                The back end of the application is implemented using Node.js,
+                Express, and SQLite. The Express server receives HTTP requests
+                from the client, executes the appropriate SQL queries, and
+                returns responses in JSON format. The SQLite database stores
+                information associated with students, instructors, courses,
+                and course registrations.
+            </p>
+
+            <p>
+                Client-side JavaScript uses the Fetch API to send information
+                to and retrieve information from the Express server.
+                The responses returned by the server are used to populate
+                dropdown lists, generate tables, and display confirmation
+                or error messages to the user.
+            </p>
+
+
 
             <h2 id ="page-summary">Summary of Page Content</h2>
             <p>
@@ -74,12 +100,28 @@ before.">
                     including the student's first name, last name, year, major, and email address. Some form elements have validation rules to make data entered by
                     the user more realistic. These validation rules are described in more detail in the user manual.
                 </p>
+                <p>
+                Upon successful validation, the student information
+                is sent to the Express server through a POST request
+                to the /addStudent route. The information is stored
+                in the Students table, and the JSON response is used
+                to display a confirmation or error message.
+                </p>
+
 
                 <h3> <a href="addinstructor.html">addinstructor.html</a></h3>
                 <p>This page contains the Web form used to collect instructor information,
                     including the instructor's first name, last name, department, rank, and email address. Some form elements have validation rules to make data entered by
                     the user more realistic. These validation rules are described in more detail in the user manual.
                 </p>
+                <p>
+                Upon successful validation, the instructor information
+                is sent to the Express server through a POST request
+                to the /addInstructor route. The information is stored
+                in the Instructors table, and the JSON response is used
+                to display a confirmation or error message.
+                </p>
+
 
 
                 <h3><a href="addcourse.html">addcourse.html</a></h3>
@@ -88,6 +130,14 @@ before.">
                     days offered, time, credit hours, instructor information, and enrollment cap. Some form elements have validation rules to make data entered by
                     the user more realistic. These validation rules are described in more detail in the user manual.
                 </p>
+                <p>
+                The instructor selection list is dynamically populated
+                using information retrieved from the database.
+                Upon successful validation, the course information
+                is sent to the /addCourse route through a POST request
+                and stored in the Courses table.
+                </p>
+
 
 
                 <h3><a href="registercourse.html">registercourse.html</a></h3>
@@ -95,11 +145,44 @@ before.">
                     Some form elements have validation rules to make data entered by
                     the user more realistic. These validation rules are described in more detail in the user manual.
                 </p>
+                
                 <h3><a href="dropcourse.html">dropcourse.html</a></h3>
                 <p>This page contains the Web form used to collect the information needed to drop a student from a course.
                     Some form elements have validation rules to make data entered by
                     the user more realistic. These validation rules are described in more detail in the user manual.
                 </p>
+
+
+                <h3><a href="viewcourses.html">viewcourses.html</a></h3>
+                <p>
+                This page allows the user to view courses by either
+                a student or an instructor using radio buttons.
+                Depending on the selected option, JavaScript retrieves
+                the appropriate list of students or instructors from
+                the server and populates a dropdown list.
+
+                After a selection is made, the corresponding course
+                information is retrieved from the database and
+                displayed in a dynamically generated HTML table.
+                </p>
+
+
+                <h3><a href="viewstudents.html">viewstudents.html</a></h3>
+                <p>
+                This page allows the user to view students by either
+                a specific course or a semester using radio buttons.
+                Depending on the selected option, JavaScript retrieves
+                the available courses or semesters from the server
+                and populates a dropdown list.
+
+                After a selection is made, the corresponding student
+                information is retrieved from the database and
+                displayed in a dynamically generated HTML table.
+                When viewing students by semester, the course prefix,
+                course number, and section are also displayed.
+                </p>
+
+
                 <h3><a href="ProgrammerManual.html">programmermanual.html</a></h3>
                 Contains the technical documentation for the Course Registration System,
                 including the system overview, HTML page descriptions, file organization, form elements, and functions.
@@ -108,24 +191,77 @@ before.">
                 Contains the CSS rules used to provide consistent styling for the header, footer, navigation links, forms, and buttons throughout the website.
 
                 <h3><a href="validation.js">validation.js</a></h3>
-                <p>Contains the JavaScript code that provides the validation rules for each page and displaying content back to the user once the submit
-                    button is clicked. Other functionalities are included in the page to improve user experience.
+                <p>
+                This file contains the client-side JavaScript used
+                throughout the application. It handles form validation,
+                event listeners, Fetch API requests, JSON responses,
+                dynamic dropdown lists, table generation, and
+                confirmation and error messages.
                 </p>
-            </p>
+                
+                <h3>server.js</h3>
+                <p>
+                    Contains the Node.js and Express server implementation.
+                    It defines the routes used to receive HTTP requests,
+                    execute SQLite queries, and return responses to the
+                    client-side application.
+                </p>
+
+                <h3>setup.js</h3>
+                <p>
+                    Contains the SQL statements used to create and
+                    initialize the database tables and define their
+                    relationships.
+                </p>
+
+                <h3>CourseRegistration.db</h3>
+                <p>
+                    The SQLite database file used to store student,
+                    instructor, course, and registration information.
+                </p>
+
+                <h3>package.json</h3>
+                <p>
+                    Contains project information and the dependencies
+                    required to run the Node.js application.
+                </p>
+
 
             <p>
                 <h2 id="file-organization">Site/File Organization</h2>
-                <p>All HTML, CSS and JavaScript files are stored in the main project directory.
+
+                <p>
+                    The Course Registration System is organized into
+                    client-side and server-side files. The public folder
+                    contains the HTML pages, CSS stylesheet, and client-side
+                    JavaScript file.
+                </p>
+
+                <p>
+                    The main project directory contains the Express server,
+                    database setup file, SQLite database, and Node.js
+                    configuration files.
+                </p>
+
+                <p>
+                    Express uses the public folder to serve static files
+                    to the browser. The server-side files remain outside
+                    the public folder.
                 </p>
 
             </p>
 
             <p>
                 <h2 id="form-elements">Description of all Form Elements</h2>
-                This section describes the form elements used throughout the
-                Course Registration System. Each form element has a unique
-                id attribute so that it can be referenced by
-                JavaScript and other application components in later modules.
+                <p>
+                This section describes the form elements used throughout
+                the Course Registration System. Each table identifies
+                the form elements, their types, IDs, purposes, and
+                associated event handlers. JavaScript uses these elements
+                to collect and validate input, populate dropdown lists,
+                and display information retrieved from the database.
+                </p>
+
                <h3>Enroll Student</h3>
 
                 <table class="programmer-table">
@@ -281,6 +417,16 @@ before.">
                         </tr>
 
                         <tr>
+                            <td>Year</td>
+                            <td>Select list</td>
+                            <td>Year</td>
+                            <td>Allows the user to select the year for the course.</td>
+                            <td>None</td>
+                        </tr>
+
+
+
+                        <tr>
                             <td>Course Prefix</td>
                             <td>Text input</td>
                             <td>CoursePrefix</td>
@@ -369,20 +515,15 @@ before.">
                         </tr>
 
                         <tr>
-                            <td>Instructor First Name</td>
-                            <td>Text input</td>
-                            <td>InstructorFirstName</td>
-                            <td>Collects the first name of the instructor teaching the course.</td>
-                            <td>None</td>
+                        <td>Instructor</td>
+                        <td>Select list</td>
+                        <td>InstructorName</td>
+                        <td>Allows the user to select an instructor
+                            from the list retrieved from the database.</td>
+                        <td>Instructor list population and Add Course
+                            submit event handler.</td>
                         </tr>
 
-                        <tr>
-                            <td>Instructor Last Name</td>
-                            <td>Text input</td>
-                            <td>InstructorLastName</td>
-                            <td>Collects the last name of the instructor teaching the course.</td>
-                            <td>None</td>
-                        </tr>
 
                         <tr>
                             <td>Enrollment Cap</td>
@@ -553,6 +694,126 @@ before.">
                     </tbody>
                 </table>
 
+                <h3>View Courses</h3>
+
+                <table class="programmer-table">
+                    <thead>
+                        <tr>
+                            <th>Form Element</th>
+                            <th>Type</th>
+                            <th>ID</th>
+                            <th>Purpose</th>
+                            <th>Functions Called</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>By Student</td>
+                            <td>Radio button</td>
+                            <td>student</td>
+                            <td>Allows the user to view courses
+                                registered by a student.</td>
+                            <td>View Courses change event handler</td>
+                        </tr>
+
+                        <tr>
+                            <td>By Instructor</td>
+                            <td>Radio button</td>
+                            <td>instructor</td>
+                            <td>Allows the user to view courses
+                                taught by an instructor.</td>
+                            <td>View Courses change event handler</td>
+                        </tr>
+
+                        <tr>
+                            <td>Student Selection</td>
+                            <td>Select list</td>
+                            <td>StudentName</td>
+                            <td>Displays students retrieved from
+                                the database.</td>
+                            <td>Student selection change event handler</td>
+                        </tr>
+
+                        <tr>
+                            <td>Instructor Selection</td>
+                            <td>Select list</td>
+                            <td>InstructorName</td>
+                            <td>Displays instructors retrieved from
+                                the database.</td>
+                            <td>Instructor selection change event handler</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    The div element with the ID viewCourseSelectList
+                    contains the dynamically generated dropdown list.
+                    The div element with the ID viewCoursesTable
+                    contains the dynamically generated table of courses.
+                </p>
+
+            
+
+                <h3>View Students</h3>
+
+                <table class="programmer-table">
+                    <thead>
+                        <tr>
+                            <th>Form Element</th>
+                            <th>Type</th>
+                            <th>ID</th>
+                            <th>Purpose</th>
+                            <th>Functions Called</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>By Course</td>
+                            <td>Radio button</td>
+                            <td>course</td>
+                            <td>Allows the user to view students
+                                registered for a specific course.</td>
+                            <td>View Students change event handler</td>
+                        </tr>
+
+                        <tr>
+                            <td>By Semester</td>
+                            <td>Radio button</td>
+                            <td>semester</td>
+                            <td>Allows the user to view students
+                                registered for a specific semester.</td>
+                            <td>View Students change event handler</td>
+                        </tr>
+
+                        <tr>
+                            <td>Course Selection</td>
+                            <td>Select list</td>
+                            <td>courseList</td>
+                            <td>Displays courses retrieved from
+                                the database.</td>
+                            <td>View Students change event handler</td>
+                        </tr>
+
+                        <tr>
+                            <td>Semester Selection</td>
+                            <td>Select list</td>
+                            <td>semesterList</td>
+                            <td>Displays available semesters and years
+                                retrieved from the database.</td>
+                            <td>View Students change event handler</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                The div element with the ID studentResults is used
+                to display the dynamically generated table of students.
+                Results are updated when the user selects a course
+                or semester.
+                </p>
+
 
        
         <h2 id ="functions"> Description of all Functions</h2>
@@ -571,40 +832,69 @@ before.">
             <tbody>
                      <!-- Enroll Event Handler -->
                 <tr>
-                    <td> Enroll Student submit event handler (anonymous callback)</td>
-                    <td>Validates the student information before displaying the submitted data.</td>
-                    <td> The event object, e, which represents the form submission.
-                        The function also reads the values entered into the student form fields.</td>
-                    <td>None. The function uses the Boolean variable
-                        enrollStudentFormIsValid to track whether the form passes validation.</td>
+                    <td>Enroll Student submit event handler
+                        (anonymous callback)</td>
+
+                    <td>Validates student information and sends
+                        valid data to the server for storage.</td>
+
+                    <td>The event object, e, representing the form
+                        submission.</td>
+
+                    <td>None.</td>
+
                     <td>enrollstudent.html</td>
-                    <td>The Enroll Student form and its first name, last name, year,
-                        major, and email fields.</td>
-                    <td>The event handler is registered using addEventListener()
-                        to respond when the form is submitted. It retrieves the
-                        values entered by the user and checks them against the
-                        validation rules. If any validation check fails,
-                        the function sets enrollStudentFormIsValid to false and prevents
-                        the form from submitting by dispaying an alert box containing the error messages. If all checks pass, it
-                        displays the entered information in an alert box back to the user.</td>
+
+                    <td>Reads the student form fields and displays
+                        confirmation or error messages through alerts.</td>
+
+                    <td>
+                        The event handler uses addEventListener() to
+                        detect form submission and preventDefault()
+                        to prevent normal form submission. It validates
+                        the entered information using regular expressions
+                        and conditional statements.
+
+                        If validation passes, the student information is
+                        stored in a studentData object and converted to
+                        JSON using JSON.stringify(). The Fetch API sends
+                        a POST request to /addStudent. The server response
+                        is processed and an appropriate message is
+                        displayed to the user.
+                    </td>
                 </tr>
+
+
                      <!-- Add Instructor Event Handler -->
                  <tr>
-                    <td> Add Instructor submit event handler (anonymous callback)</td>
-                    <td>Validates the instructor information before displaying the submitted data.</td>
-                    <td> The event object, e, which represents the form submission.
-                        The function also reads the values entered into the instructor form fields.</td>
-                    <td>None. The function uses the Boolean variable
-                        addInstructorFormIsValid to track whether the form passes validation.</td>
+                    
+                    <td>Add Instructor submit event handler
+                        (anonymous callback)</td>
+
+                    <td>Validates instructor information and sends
+                        valid data to the server for storage.</td>
+
+                    <td>The event object, e, representing the form
+                        submission.</td>
+
+                    <td>None.</td>
+
                     <td>addinstructor.html</td>
-                    <td>The add instructor  form and its first name, last name, department,
-                        rank, and email fields.</td>
-                    <td>The event handler is registered using addEventListener()
-                        to respond when the form is submitted. It retrieves the
-                        values entered in the addinstructor page by the user and checks them against the
-                        validation rules. If any validation check fails,
-                        the function sets addInstructorFormIsValid to false and prevents the form from submitting by dispaying an alert box containing the error messages. If all checks pass, it
-                        displays the entered information in an alert box back to the user.</td>
+
+                    <td>Reads the instructor form fields and displays
+                        confirmation or error messages through alerts.</td>
+
+                    <td>
+                        The event handler retrieves and validates the
+                        instructor information using regular expressions
+                        and conditional statements. If validation passes,
+                        the information is stored in an instructorData
+                        object and converted to JSON using JSON.stringify().
+
+                        The Fetch API sends a POST request to
+                        /addInstructor. The server response is processed
+                        and an appropriate message is displayed to the user.
+                    </td>
                 </tr>
 
                 <!-- Add Course: Days Offered Change Event Handler -->
@@ -636,41 +926,174 @@ before.">
 
                 <!-- Add Course: Submit Event Handler -->
                 <tr>
-                    <td>Add Course submit event handler (anonymous callback)</td>
-                    <td>
-                        Validates the course information before displaying the
-                        submitted data.
-                    </td>
-                    <td>
-                        The event object, e, which represents the form submission.
-                        The function also reads the values entered into the Year,
-                        Course Prefix, Course Number, Course Section, Room,
-                        Credit Hours, Instructor First Name, Instructor Last Name,
-                        and Enrollment Cap fields.
-                    </td>
-                    <td>
-                        None. The function uses the Boolean variable
-                        addCourseFormIsValid to track whether the form passes validation.
-                    </td>
+                    <td>Add Course submit event handler
+                        (anonymous callback)</td>
+
+                    <td>Validates course information and sends
+                        valid data to the server for storage.</td>
+
+                    <td>The event object, e, representing the
+                        form submission.</td>
+
+                    <td>None.</td>
+
                     <td>addcourse.html</td>
+
+                    <td>Reads the course form fields, including
+                        the instructor and time selection lists,
+                        and displays messages through alerts.</td>
+
                     <td>
-                        The Add Course form and its Year, Course Prefix, Course Number,
-                        Course Section, Room, Credit Hours, Instructor First Name,
-                        Instructor Last Name, and Enrollment Cap fields.
-                        An alert box is displayed if all validation checks pass.
-                    </td>
-                    <td>
-                        The event handler is registered using addEventListener()
-                        to respond when the form is submitted. It retrieves the
-                        entered values and checks them against the validation rules
-                        using regular expressions. If any validation check fails,
-                        the function sets addCourseFormIsValid to false and prevents
-                        the form from submitting by dispaying an alert box containing the error messages. If all checks pass, it
-                        displays the entered information in an alert box back to the user. If all checks pass, it prevents
-                        the normal form submission and displays the entered course
-                        information in an alert box.
+                        The event handler validates the course
+                        information using regular expressions and
+                        conditional statements. If validation passes,
+                        it retrieves the selected time and instructor ID.
+
+                        The information is stored in an addCourseData
+                        object and converted to JSON using JSON.stringify().
+                        The Fetch API sends a POST request to /addCourse.
+                        The response message is displayed to the user.
                     </td>
                 </tr>
+
+                <!--View courses event handlers-->
+
+                <tr>
+                    <td>View Courses radio button change event handler</td>
+
+                    <td>Creates and populates the appropriate
+                        student or instructor dropdown list.</td>
+
+                    <td>The event object, e.</td>
+
+                    <td>None.</td>
+
+                    <td>viewcourses.html</td>
+
+                    <td>Creates viewCourseSelectList and removes
+                        previously displayed results.</td>
+
+                    <td>
+                        The function checks whether By Student or
+                        By Instructor is selected. It sends a GET
+                        request to /studentSelectList or
+                        /instructorSelectList and dynamically creates
+                        the dropdown options using the returned data.
+                    </td>
+                </tr>
+
+                <!--student selection change event handler-->
+
+                <tr>
+                    <td>Student selection change event handler</td>
+
+                    <td>Retrieves and displays courses associated
+                        with the selected student.</td>
+
+                    <td>The event object, e, containing the
+                        selected student ID.</td>
+
+                    <td>None.</td>
+
+                    <td>viewcourses.html</td>
+
+                    <td>Creates or replaces viewCoursesTable.</td>
+
+                    <td>
+                        The function retrieves the selected student ID
+                        and sends a GET request to /viewCoursesByStudent.
+                        It processes the JSON response and dynamically
+                        generates a table using createElement() and
+                        appendChild(). An alert is displayed if no
+                        courses are returned.
+                    </td>
+                </tr>
+
+                <!--Instructor selection change event handler-->
+
+                <tr>
+                    <td>Instructor selection change event handler</td>
+
+                    <td>Requests and displays courses for the
+                        selected instructor.</td>
+
+                    <td>The event object, e, containing the
+                        selected instructor ID.</td>
+
+                    <td>None.</td>
+
+                    <td>viewcourses.html</td>
+
+                    <td>Creates or replaces viewCoursesTable.</td>
+
+                    <td>
+                        The function retrieves the selected instructor ID
+                        and sends a GET request to /viewCoursesByInstructor.
+                        It processes the JSON response and dynamically
+                        generates a table of the returned courses.
+                        An alert is displayed if no courses are returned.
+                    </td>
+                </tr>
+
+                <!--View Students dropdown population event handler-->
+
+                <tr>
+                    <td>View Students dropdown population event handler</td>
+
+                    <td>Populates the course or semester dropdown
+                        based on the selected radio button.</td>
+
+                    <td>The event object, e.</td>
+
+                    <td>None.</td>
+
+                    <td>viewstudents.html</td>
+
+                    <td>Modifies courseSelection, semesterSelection,
+                        courseList, and semesterList.</td>
+
+                    <td>
+                        The function checks whether By Course or
+                        By Semester is selected. It sends a GET
+                        request to /courseSelectList or
+                        /semesterSelectList, processes the JSON response,
+                        and populates the appropriate dropdown list.
+                        The hidden property controls which list is visible.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>View Students results change event handler</td>
+
+                    <td>Retrieves and displays students registered
+                        for the selected course or semester.</td>
+
+                    <td>The event object, e, representing the
+                        selected course or semester.</td>
+
+                    <td>None.</td>
+
+                    <td>viewstudents.html</td>
+
+                    <td>Clears and updates the studentResults
+                        div element.</td>
+
+                    <td>
+                        The function identifies which dropdown was changed.
+                        For a course selection, it sends the course ID
+                        to /viewStudentsByCourse.
+
+                        For a semester selection, it uses split() to
+                        separate the semester and year and sends them
+                        to /viewStudentsBySemester.
+
+                        The JSON response is used to dynamically generate
+                        a table using createElement(), forEach(), and
+                        appendChild(). A message is displayed if no
+                        students are returned.
+                    </td>
+                </tr>
+                            
 
                 <!-- Register Course: Submit Event Handler -->
                 <tr>
@@ -743,6 +1166,352 @@ before.">
                 
             </tbody>
         </table>
+
+        <!--Database Schema Section-->
+
+        <h2 id="database-schema">Database Schema</h2>
+
+        <p>
+            The Course Registration System uses a SQLite
+            database to store information about students,
+            instructors, courses, and course registrations.
+            The database consists of four related tables.
+            Primary keys uniquely identify records, while
+            foreign keys establish relationships between tables.
+        </p>
+
+        <!--students table-->
+        <h3>Students</h3>
+
+        <p>
+            The Students table stores personal and academic
+            information about enrolled students. Each student
+            is assigned a unique, automatically generated student ID.
+        </p>
+
+        <table class="programmer-table">
+            <thead>
+                <tr>
+                    <th>Field Name</th>
+                    <th>Data Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>student_id</td>
+                    <td>INTEGER</td>
+                    <td>PRIMARY KEY, AUTOINCREMENT</td>
+                    <td>Unique student identifier.</td>
+                </tr>
+
+                <tr>
+                    <td>student_first_name</td>
+                    <td>TEXT</td>
+                    <td>NOT NULL</td>
+                    <td>Student's first name.</td>
+                </tr>
+
+                <tr>
+                    <td>student_last_name</td>
+                    <td>TEXT</td>
+                    <td>NOT NULL</td>
+                    <td>Student's last name.</td>
+                </tr>
+
+                <tr>
+                    <td>student_year</td>
+                    <td>TEXT</td>
+                    <td>None</td>
+                    <td>Student's academic year.</td>
+                </tr>
+
+                <tr>
+                    <td>student_major</td>
+                    <td>TEXT</td>
+                    <td>None</td>
+                    <td>Student's major.</td>
+                </tr>
+
+                <tr>
+                    <td>student_email</td>
+                    <td>TEXT</td>
+                    <td>NOT NULL</td>
+                    <td>Student's email address.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!--instructors table-->
+        <h3>Instructors</h3>
+
+        <p>
+            The Instructors table stores personal and professional
+            information about instructors. Each instructor is
+            assigned a unique, automatically generated instructor ID.
+            This ID is used in the Courses table to associate
+            courses with instructors.
+        </p>
+
+        <table class="programmer-table">
+            <thead>
+                <tr>
+                    <th>Field Name</th>
+                    <th>Data Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>instructor_id</td>
+                    <td>INTEGER</td>
+                    <td>PRIMARY KEY, AUTOINCREMENT</td>
+                    <td>Unique instructor identifier.</td>
+                </tr>
+
+                <tr>
+                    <td>instructor_first_name</td>
+                    <td>TEXT</td>
+                    <td>NOT NULL</td>
+                    <td>Instructor's first name.</td>
+                </tr>
+
+                <tr>
+                    <td>instructor_last_name</td>
+                    <td>TEXT</td>
+                    <td>NOT NULL</td>
+                    <td>Instructor's last name.</td>
+                </tr>
+
+                <tr>
+                    <td>instructor_dept</td>
+                    <td>TEXT</td>
+                    <td>None</td>
+                    <td>Instructor's department.</td>
+                </tr>
+
+                <tr>
+                    <td>instructor_rank</td>
+                    <td>TEXT</td>
+                    <td>None</td>
+                    <td>Instructor's academic rank.</td>
+                </tr>
+
+                <tr>
+                    <td>instructor_email</td>
+                    <td>TEXT</td>
+                    <td>NOT NULL</td>
+                    <td>Instructor's email address.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!--courses table-->
+
+        <h3>Courses</h3>
+
+        <p>
+            The Courses table stores information about courses
+            offered by the college. Each course is assigned a
+            unique, automatically generated course ID.
+            The instructor_id foreign key associates each
+            course with an instructor in the Instructors table.
+        </p>
+
+        <table class="programmer-table">
+            <thead>
+                <tr>
+                    <th>Field Name</th>
+                    <th>Data Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>course_id</td>
+                    <td>INTEGER</td>
+                    <td>PRIMARY KEY, AUTOINCREMENT</td>
+                    <td>Unique course identifier.</td>
+                </tr>
+
+                <tr>
+                    <td>course_semester</td>
+                    <td>TEXT</td>
+                    <td>None</td>
+                    <td>Semester in which the course is offered.</td>
+                </tr>
+
+                <tr>
+                    <td>course_year</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL</td>
+                    <td>Year in which the course is offered.</td>
+                </tr>
+
+                <tr>
+                    <td>course_prefix</td>
+                    <td>TEXT</td>
+                    <td>NOT NULL</td>
+                    <td>Course subject prefix.</td>
+                </tr>
+
+                <tr>
+                    <td>course_number</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL</td>
+                    <td>Course number.</td>
+                </tr>
+
+                <tr>
+                    <td>course_section</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL</td>
+                    <td>Course section number.</td>
+                </tr>
+
+                <tr>
+                    <td>course_name</td>
+                    <td>TEXT</td>
+                    <td>None</td>
+                    <td>Name of the course.</td>
+                </tr>
+
+                <tr>
+                    <td>course_room</td>
+                    <td>TEXT</td>
+                    <td>None</td>
+                    <td>Location where the course is taught.</td>
+                </tr>
+
+                <tr>
+                    <td>course_days_offered</td>
+                    <td>INTEGER</td>
+                    <td>None</td>
+                    <td>Days on which the course is offered.</td>
+                </tr>
+
+                <tr>
+                    <td>course_time</td>
+                    <td>INTEGER</td>
+                    <td>None</td>
+                    <td>Scheduled time of the course.</td>
+                </tr>
+
+                <tr>
+                    <td>course_credit_hours</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL</td>
+                    <td>Number of credit hours for the course.</td>
+                </tr>
+
+                <tr>
+                    <td>course_enrollment_cap</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL</td>
+                    <td>Maximum number of students allowed
+                        to enroll in the course.</td>
+                </tr>
+
+                <tr>
+                    <td>instructor_id</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL, FOREIGN KEY</td>
+                    <td>References instructor_id in the
+                        Instructors table.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!--registrations table-->
+        <h3>Registration</h3>
+
+        <p>
+            The Registration table stores information about
+            students and the courses they are registered for.
+            Each registration has a unique, automatically
+            generated registration ID. The student_id and
+            course_id foreign keys establish relationships
+            with the Students and Courses tables.
+        </p>
+
+        <table class="programmer-table">
+            <thead>
+                <tr>
+                    <th>Field Name</th>
+                    <th>Data Type</th>
+                    <th>Constraints</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>registration_id</td>
+                    <td>INTEGER</td>
+                    <td>PRIMARY KEY, AUTOINCREMENT</td>
+                    <td>Unique registration identifier.</td>
+                </tr>
+
+                <tr>
+                    <td>student_id</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL, FOREIGN KEY</td>
+                    <td>References student_id in the
+                        Students table.</td>
+                </tr>
+
+                <tr>
+                    <td>course_id</td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL, FOREIGN KEY</td>
+                    <td>References course_id in the
+                        Courses table.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            The UNIQUE constraint on the combination of
+            student_id and course_id prevents a student
+            from registering for the same course more than once.
+        </p>
+
+        <h2 id="express-routes">Express Routes</h2>
+
+        <p>
+            The server.js file defines the Express routes used
+            by the Course Registration System. These routes
+            allow the client to communicate with the server
+            and perform database operations. GET requests
+            retrieve information, while POST requests submit
+            information for processing. JSON is used to
+            exchange data between the client and server.
+        </p>
+
+        <table class="programmer-table">
+            <thead>
+                <tr>
+                    <th>HTTP Method</th>
+                    <th>Route Path</th>
+                    <th>Purpose</th>
+                    <th>Request Parameters</th>
+                    <th>JSON Response</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            </tbody>
+        </table>
+
+
+      
 
         <footer>
         </footer>
