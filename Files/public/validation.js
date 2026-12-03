@@ -777,7 +777,7 @@ if (viewStudentsForm) { // Beatrice
                     coursespopulation.forEach(course => {
                         const option = document.createElement("option")
                         option.value = course.course_id;
-                        option.textContent = course.course_prefix + " " + course.course_number + " " + "- Section" + course.course_section + " " + course.course_semester + " " + course.course_year;
+                        option.textContent = course.course_prefix + " " + course.course_number + " " + "- Section" + course.course_section ;
                         courseList.appendChild(option);
 
                     })
@@ -826,7 +826,7 @@ if (viewStudentsForm) { // Beatrice
                     const studentResults = document.getElementById("studentResults")
                     studentResults.innerHTML = "";
                     if (students.length == 0) {
-                        studentResults.textContent = "No students registered in this course."
+                       alert("No students registered in this course.")
                         return;
                     }
                     const table = document.createElement("table");
