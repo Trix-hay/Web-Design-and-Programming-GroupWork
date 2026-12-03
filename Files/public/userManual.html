@@ -11,6 +11,7 @@
         <meta name="description" content="A User Manual for the Course Registration System">
 
         <link rel="stylesheet" href="stylesheet.css">
+         <!--<link rel="stylesheet" href="../stylesheet.css">-->
 
     </head>
 
@@ -99,12 +100,13 @@
             <p>
                 The Course Registration System is a web-based application that allows users to manage information related to students, instructors, courses, and course registrations. The system stores and retrieves information from a SQLite database, allowing users to access and manage existing records.
                 The system consists of several pages, each designed for a specific task. The Home Page provides an introduction to the system and navigation links to the other pages. 
-                <p>The Enroll Student page allows users to add new students, while the Add Instructor page allows users to add instructor information. The Add Course page allows users to create courses by providing information such as the semester, course number, section, meeting days and times, credit hours, instructor, and enrollment capacity.</p>
+                <p>The Enroll Student page allows users to add new students, while the Add Instructor page allows users to add instructor information. The Add Course page allows users to create courses by providing information such as the semester, course number, section, meeting days and times, credit hours, instructor, and enrollment capacity.
                 <p>The Register Course page allows users to register students for available courses, while the Drop Course page allows users to remove students from courses they are currently registered for.
-                The View Courses page allows users to view courses registered for by a particular student or taught by a particular instructor.</p>
+                The View Courses page allows users to view courses registered for by a particular student or taught by a particular instructor.
                 The View Students page allows users to view students registered for a specific course or all courses within a particular semester and year.
-                <p>This manual provides instructions for installing, starting, and using the Course Registration System. It explains the purpose of each page, describes the available fields and controls, provides examples, and explains the validation rules, confirmation messages, and error messages that users may encounter.</p>
             </p>
+
+            <p>This manual provides instructions for installing, starting, and using the Course Registration System. It explains the purpose of each page, describes the available fields and controls, provides examples, and explains the validation rules, confirmation messages, and error messages that users may encounter.</p>
 
 
             <!--Installation and setup-->
@@ -124,7 +126,7 @@
                 <li>A terminal or command prompt.</li>
             </ul>
 
-            <!--We may have to change this later-->
+            <!--We may have to revise this later-->
 
             <h3>Downloading the Application</h3>
             <p>
@@ -257,6 +259,7 @@
                 and add the student to the database.
             </p>
             <h3>Detailed Description</h3>
+
             <p>
             The page contains a form where the user enters
             the student's personal and academic information.
@@ -264,6 +267,8 @@
             information. If the information meets the validation
             requirements, the student's record is added to
             the database.
+            </p>
+
             <p>
             Upon successful submission, a confirmation pop-up
             displays the student's information that has been
@@ -272,7 +277,6 @@
             </p>
 
             <p>The form contains the following fields:</p>
-            </p>
 
             <h4>1. Student First Name</h4>
 
@@ -317,10 +321,12 @@
             <p>The table below shows the validation rules for the enroll student page.</p>
             <table class ="validation-table">
                 <thead>
-                    <th>Field</th>
-                    <th>Validation Rule</th>
-                    <th>Example</th>
-                    <th>Error Messages</th>
+                    <tr>
+                        <th>Field</th>
+                        <th>Validation Rule</th>
+                        <th>Example</th>
+                        <th>Error Messages</th>
+                    </tr>
                 </thead>
 
                 <tbody>
@@ -348,7 +354,7 @@
 
                     <tr>
                         <td>Major</td>
-                        <td>Not required, must be a string. Spaces, hyphens and apostrohes are allowed. The major length must be between 3 and 50 characters.</td>
+                        <td>Not required, must be a string. Spaces, hyphens and apostrophes are allowed. The major length must be between 3 and 50 characters.</td>
                         <td>Computer Science, Mathematics</td>
                         <td>"Error: major does not match the required format. The major must be a string with spaces, hyphens and apostrophes allowed. Major length must be between 3 and 50 characters."</td>
                     </tr>
@@ -373,20 +379,23 @@
                 The Add Instructor page is a web form that allows the user
                 to add an instructor to the web application.
             </p>
+
             <h3>Detailed Description</h3>
             <p>
                 The page contains a form for entering the instructor's name, department, academic rank, and email address.
                  If the information meets the validation requirements, the instructor's record is added to the database.
 
-                 <p>
+            </p>
+
+            <p>
                 Upon successful submission, a confirmation pop-up
                 displays the instructor's information that has been
                 added to the database. If an error occurs, an
                 appropriate error message is displayed.
-               </p>
-
-                <p>It has the following fields:</p>
             </p>
+
+            <p>It has the following fields:</p>
+            
                 
             <h4>1. Instructor First Name</h4>
 
@@ -420,14 +429,25 @@
                 Associate Professor and Professor.
             </p>
 
+            <h4>5. Instructor's Email Address</h4>
+
+            <p>
+                Enter the instructor's Marietta College email address.<br>
+                Example: abc123@marietta.edu
+            </p>
+
+
+
             <h3>Validation Rules for Add Instructor</h3>
             <p>The table below shows the validation rules for the add instructor page.</p>
             <table class ="validation-table">
                 <thead>
-                    <th>Field</th>
-                    <th>Validation Rule</th>
-                    <th>Example</th>
-                    <th>Error Mesages</th>
+                    <tr>
+                        <th>Field</th>
+                        <th>Validation Rule</th>
+                        <th>Example</th>
+                        <th>Error Messages</th>
+                    </tr>
                 </thead>
 
                 <tbody>
@@ -479,11 +499,14 @@
                 The Add Course page allows users to enter information about a course that will be offered during a particular semester. 
                 The form collects information about the course, including its semester, course number, section, meeting schedule, location, credit hours, instructor, and enrollment capacity.
             </p>
+
             <h3>Detailed Description</h3>
+
             <p>The user enters the course information into the form. Some fields require the user to type information, while others require the user to select an option from a drop-down list.
-                 If the information meets the validation requirements, the course is successfully added to the databse.
-                 <p>It has the following fields:</p>
+                 If the information meets the validation requirements, the course is successfully added to the database.
             </p>
+
+            <p>It has the following fields:</p>
 
 
             <h4>1. Semester</h4>
@@ -493,8 +516,17 @@
                 Acceptable values are spring, summer, and fall.
             </p>
 
+            <h4>2. Year</h4>
 
-            <h4>2. Course Prefix</h4>
+            <p>
+                Specify the year in which the course will be offered.
+                The year must consist of four digits and cannot
+                be before 2026.<br>
+                Example: 2027
+            </p>
+
+
+            <h4>3. Course Prefix</h4>
 
             <p>
                 The user should enter the course prefix.<br>
@@ -502,7 +534,7 @@
             </p>
 
 
-            <h4>3. Course Number</h4>
+            <h4>4. Course Number</h4>
 
             <p>
                 The user should add the course number.<br>
@@ -510,7 +542,7 @@
             </p>
 
 
-            <h4>4. Course Section</h4>
+            <h4>5. Course Section</h4>
 
             <p>
                 The user should add the section of the course.<br>
@@ -518,7 +550,7 @@
             </p>
 
 
-            <h4>5. Course Name</h4>
+            <h4>6. Course Name</h4>
 
             <p>
                 The user should enter the name of the course.
@@ -526,7 +558,7 @@
             </p>
 
 
-            <h4>6. Room</h4>
+            <h4>7. Room</h4>
 
             <p>
                 The user should enter the building and room number where the class is held.<br>
@@ -534,7 +566,7 @@
             </p>
 
 
-            <h4>7. Days Offered</h4>
+            <h4>8. Days Offered</h4>
 
             <p>
                 The user can choose the days the course is being offered in the select list.
@@ -547,7 +579,7 @@
             </p>
 
 
-            <h4>8. Time</h4>
+            <h4>9. Time</h4>
 
             <p>
                 The user can choose the times the course is offered
@@ -575,7 +607,7 @@
             </p>
 
             <p>
-                Acceptable values for Monday, Wednesday are:<br>
+                Acceptable times for Monday, Wednesday are:<br>
 
                 9:00 AM to 10:50 AM<br>
 
@@ -620,7 +652,7 @@
             </p>
 
 
-            <h4>9. Credit Hours</h4>
+            <h4>10. Credit Hours</h4>
 
             <p>
                 The user should enter the credit hours for the course.<br>
@@ -628,21 +660,20 @@
             </p>
 
 
-            <h3>10. Instructor First Name</h3>
+            <h4>11. Instructor</h4>
 
             <p>
-                Enter the instructor's first name.<br>
-                Example: Matthew
+                Select the instructor who will teach the course
+                from the dropdown list. The list contains instructors
+                who have already been added to the system.<br>
+                Example: Matthew Williamson
             </p>
-
-
-            <h4>11. Instructor's Last Name</h4>
 
             <p>
-                Enter the instructor's last name.<br>
-                Example: Williamson
+                If the desired instructor is not listed, use the
+                Add Instructor page to add the instructor before
+                creating the course.
             </p>
-
 
             <h4>12. Enrollment Cap</h4>
 
@@ -652,14 +683,25 @@
                 Example: 15
             </p>
 
+            <p>
+            After completing the form, click the Submit button.
+            Upon successful submission, a confirmation pop-up
+            indicates that the course has been added to the
+            database. If the information does not meet the
+            validation requirements, an error message is displayed.
+            </p>
+
+
             <h3>Validation Rules for Add Course</h3>
             <p>The table below shows the validation rules for the add course page;</p>
             <table class ="validation-table">
                 <thead>
-                    <th>Field</th>
-                    <th>Validation Rule</th>
-                    <th>Example</th>
-                    <th>Error Messages</th>
+                    <tr>
+                        <th>Field</th>
+                        <th>Validation Rule</th>
+                        <th>Example</th>
+                        <th>Error Messages</th>
+                    </tr>
                 </thead>
 
                 <tbody>
@@ -728,18 +770,11 @@
                     </tr>
 
                     <tr>
-
-                        <td>Instructor First Name</td>
-                        <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
-                        <td>Matthew, Ann-Marie, Bob</td>
-                        <td>"Error: instructor first name does not match required format. The instructor first name must be a string, and spaces, hyphens, and apostrophes are allowed."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Instructor Last Name</td>
-                        <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
-                        <td>Williamson, O'Neill, Van-Camp</td>
-                        <td>"Error: instructor last name does not match required format. The instructor last name must be a string, and spaces, hyphens, and apostrophes are allowed."</td>
+                        <td>Instructor</td>
+                        <td>Select an existing instructor from the
+                            dropdown list.</td>
+                        <td>Matthew Williamson</td>
+                        <td>-</td>
                     </tr>
 
                     <tr>
@@ -753,243 +788,145 @@
                 
             </table>
 
-            <!-- Register Course -->
+            
+           <!-- Register Course -->
 
             <h2 id="register-course">Register Course</h2>
+
             <h3>Summary</h3>
 
             <p>
-                The Register Course page allows a user to enter the information needed to register a student for a particular course.
+                The Register Course page allows users to register
+                an existing student for a course offered by the college.
             </p>
+
             <h3>Detailed Description</h3>
-            <p>
-                The form identifies both the student and the course for which the student is being registered. The user should enter the student's name and the information that identifies the specific course.
-                <p>It has the following fields:</p>
-            </p>
-
-            <h4>1. Student First Name</h4>
 
             <p>
-                Enter the Student's First Name.<br>
-                Example: Olivia
+                The page contains two dropdown lists that allow
+                the user to select a student and a course.
+                Both lists contain information already stored
+                in the database.
             </p>
 
-
-            <h4>2. Student Last Name</h4>
+            <h4>1. Student Selection</h4>
 
             <p>
-                Enter the Student's Last Name.<br>
-                Example: Hughes
+                Select the student who will be registered for
+                the course from the dropdown list.<br>
+                Example: Olivia Hughes
             </p>
-
-
-            <h4>3. Semester</h4>
 
             <p>
-                The user should enter the semester.<br>
-                Example: Fall
+                If the student is not listed, use the Enroll Student
+                page to add the student to the system.
             </p>
 
-
-            <h4>4. Course Prefix</h4>
+            <h4>2. Course Selection</h4>
 
             <p>
-                The user should enter the course prefix.<br>
-                Example: CSCI
+                Select the desired course from the dropdown list.
+                Courses are identified by their course prefix,
+                course number, and section.<br>
+                Example: CSCI 330 1
             </p>
-
-
-            <h4>5. Course Number</h4>
 
             <p>
-                The user should add the course number for easy identification.<br>
-                Example: 101, 330 etc.
+                If the desired course is not listed, use the
+                Add Course page to create the course.
             </p>
 
-
-            <h4>6. Course Section</h4>
+            <h4>3. Register</h4>
 
             <p>
-                The user should add the section of the course.<br>
-                Example: 01, 02
+                After selecting the student and course,
+                click the Register button to complete the registration.
             </p>
 
-            <h3>Validation Rules for Register  Course</h3>
-            <p>The table below shows the validation rules for the register course page:</p>
-            <table class ="validation-table">
-                <thead>
-                    <th>Field</th>
-                    <th>Validation Rule</th>
-                    <th>Example</th>
-                    <th>Error Messages</th>
-                </thead>
+            <h3>Validation Rules and Messages for Register Course</h3>
 
-                <tbody>
-                    <tr>
+            <p>
+                The user should select both a student and a course
+                before submitting the form. No manual text input
+                is required.
+            </p>
 
-                        <td>Student First Name</td>
-                        <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
-                        <td>Mary, Ann-Marie, M'ckennie</td>
-                        <td>"Error: first name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
-                    </tr>
+            <p>
+                Upon successful registration, a confirmation
+                message is displayed. If the student is already
+                registered for the selected course, an error
+                message is displayed and duplicate registration
+                is prevented.
+            </p>
 
-                    <tr>
-                        <td>Student Last Name</td>
-                        <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
-                        <td>Harrel, O'Brien, Bob-Chase</td>
-                        <td>"Error: last name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
-                    </tr>
 
-                    <tr>
-
-                        <td>Semester and Year</td>
-                        <td>Required field, must consist of four digits and cannot be before 2026.</td>
-                        <td>Summer 2027</td>
-                        <td>"Error: semester does not match the required format. The year should consist of 4 digits and can not be before 2026."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Course Prefix</td>
-                        <td>Required field, must have either 3 or 4 capital letters.</td>
-                        <td>ART, CSCI, MATH</td>
-                        <td>"Error: course prefix does not match the required format. The prefix must be 3 or 4 uppercase letters."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Course Number</td>
-                        <td>Required field, must have exactly 3 digits and must be between 100 and 499.</td>
-                        <td>101, 385, 495</td>
-                        <td>"Error: course number does not match the required format. The course number should be exactly 3 digits and be between 100 and 499."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Course Section</td>
-                        <td>Required field, must have exactly 2 digits.</td>
-                        <td>01, 02, 03</td>
-                        <td>"Error: course section does not match the required format. The course section must be exactly 2 digits."</td>
-                    </tr>
-                </tbody>
-            </table>
 
             <!-- Drop Course -->
 
             <h2 id="drop-course">Drop Course</h2>
+
             <h3>Summary</h3>
+
             <p>
-                The Drop Course page is a web form that allows the user
-                to remove from a course.
+                The Drop Course page allows users to remove
+                a student's registration for a particular course.
             </p>
+
             <h3>Detailed Description</h3>
-            <p>
-                The form identifies the student and the specific course from which the student should be dropped. The user enters the student's information and the information identifying the course.
-                <p>It has the following fields:</p>
-            </p>
-
-
-            <h4>1. Student First Name</h4>
 
             <p>
-                Enter the student's first name.<br>
-                Example: Olivia
+                The page contains two dropdown lists that allow
+                the user to select a student and the course
+                from which the student should be dropped.
             </p>
 
-
-            <h4>2. Student Last Name</h4>
+            <h4>1. Student Selection</h4>
 
             <p>
-                Enter the student's last name.<br>
-                Example: Hughes
+                Select the student who wishes to drop a course
+                from the dropdown list.<br>
+                Example: Olivia Hughes
             </p>
 
-
-            <h4>3. Semester</h4>
+            <h4>2. Course Selection</h4>
 
             <p>
-                The user should enter the semester.<br>
-                Example: Fall
+                Select the course from which the student
+                should be dropped. Courses are identified
+                by their course prefix, course number,
+                and section.<br>
+                Example: CSCI 330 1
             </p>
 
-
-            <h4>4. Course Prefix</h4>
+            <h4>3. Drop</h4>
 
             <p>
-                The user should enter the course prefix.<br>
-                Example: CSCI
+                After selecting the student and course,
+                click the  Drop button to remove
+                the student's registration.
             </p>
 
-
-            <h4>5. Course Number</h4>
+            <h3>Validation Rules and Messages for Drop Course</h3>
 
             <p>
-                The user should add the course number for easy identification.<br>
-                Example: 101, 330 etc.
+                The user should select both a student and
+                a course before submitting the form.
+                No manual text input is required.
             </p>
-
-
-            <h4>6. Course Section</h4>
 
             <p>
-                The user should add the section of the course.<br>
-                Example: 01, 02
+                Upon successful submission, a confirmation
+                message is displayed indicating that the
+                registration has been removed.
+                If the selected registration does not exist,
+                an error message is displayed.
             </p>
 
-            <h3>Validation Rules for Drop Course</h3>
-            <p>The table below shows the validation rules for the drop course page;</p>
-            <table class ="validation-table">
-                <thead>
-                    <th>Field</th>
-                    <th>Validation Rule</th>
-                    <th>Example</th>
-                    <th>Error Messages</th>
-                </thead>
-
-                <tbody>
-                    <tr>
-
-                        <td>Student First Name</td>
-                        <td>Required field,must be a string. Spaces, hyphens and apostrophes are allowed.</td>
-                        <td>Mary, Ann-Marie, M'ckennie</td>
-                        <td>"Error: first name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Student Last Name</td>
-                        <td>Required field, must be a string. Spaces, hyphens and apostrophes are allowed.</td>
-                        <td>Harrel, O'Brien, Bob-Chase</td>
-                        <td>"Error: last name does not match the required format. The name must be a string with spaces, hyphens and apostrophes allowed."</td>
-                    </tr>
-
-                    <tr>
-
-                        <td>Semester and Year</td>
-                        <td>Required field, must consist of four digits and cannot be before 2026.</td>
-                        <td>Summer 2027</td>
-                        <td>"Error: semester does not match the required format. The year should consist of 4 digits and can not be before 2026."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Course Prefix</td>
-                        <td>Required field, must have either 3 or 4 capital letters.</td>
-                        <td>ART, CSCI, MATH</td>
-                        <td>"Error: course prefix does not match the required format. The prefix must be 3 or 4 uppercase letters."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Course Number</td>
-                        <td>Required field, must have exactly 3 digits and must be between 100 and 499.</td>
-                        <td>101, 385, 495</td>
-                        <td>"Error: course number does not match the required format. The course number should be exactly 3 digits and be between 100 and 499."</td>
-                    </tr>
-
-                    <tr>
-                        <td>Course Section</td>
-                        <td>Required field, must have exactly 2 digits.</td>
-                        <td>01, 02, 03</td>
-                        <td>"Error: course section does not match the required format. The course section must be exactly 2 digits."</td>
-                    </tr>
-                </tbody>
-            </table>
-            
+            <p>
+                Dropping a course does not delete the student
+                or the course from the system. It only removes
+                the student's registration for that course.
+            </p>
 
             <!--View Course Page-->
 
@@ -1015,11 +952,24 @@
               Select the By Instructor option to view courses taught by a particular instructor. Select the instructor's name from the dropdown list. The corresponding courses will automatically be displayed in a table.
               Example: Matthew Williamson.  
             </p>
-            <h3>Validation Rules And Messages</h3>
+            <h3>Validation Rules And Messages for View Courses</h3>
             <p>
-                The page does not require text input because users select information from predefined dropdown lists.
-                However, when students has no registered courses, a No courses registered for this student message pops up.
-                When instructor has no assigned courses, a No courses taught by this instructor message pops up.
+                The page does not require manual text input because
+                users select information from dropdown lists.
+                Course information is automatically displayed
+                after a student or instructor is selected.
+            </p>
+
+            <p>
+            If the selected student is not registered for any
+            courses, the message "No courses registered for
+            this student" is displayed.
+            </p>
+
+            <p>
+            If the selected instructor does not teach any
+            courses, the message "No courses taught by
+            this instructor" is displayed.
             </p>
 
 
@@ -1048,15 +998,27 @@
                 Example: Fall 2028.
                 The table will display student information along with the course prefix, course number, and section. A student registered for multiple courses may appear more than once.
             </p>
-            <h3>Validation Rules And Messages</h3>
+
+            <h3>Validation Rules And Messages for View Students</h3>
+            
             <p>
-                The page does not require text input because users select information from predefined dropdown lists.
-                However, when no students registered for the selected course, a No students registered in this course message pops up.
-                When no students registered for the selected semester, a No students registered in this semester and year message pops up.
+            The page does not require manual text input because
+            users select information from dropdown lists.
+            Student information is automatically displayed
+            after a course or semester is selected.
             </p>
 
+            <p>
+            If no students are registered for the selected
+            course, the message "No students registered
+            in this course" is displayed.
+            </p>
 
-
+            <p>
+            If no students are registered for the selected
+            semester and year, the message "No students
+            registered in this semester and year" is displayed.
+            </p>
 
         </main>
 
