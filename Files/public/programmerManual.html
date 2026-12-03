@@ -89,7 +89,7 @@ before.">
 
             <h2 id ="page-summary">Summary of Page Content</h2>
             <p>
-                <h3> <a href="homepage.html">homepage.html</a></h3>
+                <h3> <a href="index.html">index.html</a></h3>
 
                 <p>The home page serves at the starting page for the Course Registration System.
                 It contains the site header, navigation menu, main content area, and a footer.
@@ -141,15 +141,41 @@ before.">
 
 
                 <h3><a href="registercourse.html">registercourse.html</a></h3>
-                <p>This page contains the Web form used to collect the information needed to register a student for a course.
-                    Some form elements have validation rules to make data entered by
-                    the user more realistic. These validation rules are described in more detail in the user manual.
+
+                <p>
+                    This page allows the user to register a student
+                    for a course. The student and course dropdown
+                    lists are dynamically populated using information
+                    retrieved from the database through the
+                    /studentSelectList and /courseSelectList routes.
+                </p>
+
+                <p>
+                    When the form is submitted, the selected student ID
+                    and course ID are sent to the /registerCourse route
+                    through a POST request. The server checks for an
+                    existing registration before inserting a new record
+                    into the Registration table. The JSON response is
+                    used to display a confirmation or error message.
                 </p>
                 
+                
                 <h3><a href="dropcourse.html">dropcourse.html</a></h3>
-                <p>This page contains the Web form used to collect the information needed to drop a student from a course.
-                    Some form elements have validation rules to make data entered by
-                    the user more realistic. These validation rules are described in more detail in the user manual.
+
+                <p>
+                    This page allows the user to remove a student's
+                    registration for a course. Dropdown lists are
+                    used to select the student and course using
+                    information retrieved from the database.
+                </p>
+
+                <p>
+                    When the form is submitted, the selected student ID
+                    and course ID are sent to the /dropCourse route
+                    through a POST request. The server removes the
+                    corresponding record from the Registration table.
+                    The JSON response is used to display a confirmation
+                    or error message.
                 </p>
 
 
@@ -183,9 +209,15 @@ before.">
                 </p>
 
 
-                <h3><a href="ProgrammerManual.html">programmermanual.html</a></h3>
-                Contains the technical documentation for the Course Registration System,
-                including the system overview, HTML page descriptions, file organization, form elements, and functions.
+                <h3><a href="programmerManual.html">programmerManual.html</a></h3>
+
+                <p>
+                    Contains the technical documentation for the
+                    Course Registration System, including the system
+                    overview, page descriptions, file organization,
+                    form elements, functions, database schema,
+                    and Express routes.
+                </p>
 
                 <h3><a href="stylesheet.css">stylesheet.css</a></h3>
                 Contains the CSS rules used to provide consistent styling for the header, footer, navigation links, forms, and buttons throughout the website.
@@ -561,60 +593,31 @@ before.">
                     </thead>
 
                     <tbody>
-                        <tr>
-                                <td>First Name</td>
-                                <td>Text input</td>
-                                <td>firstname</td>
-                                <td>Collects the student's first name.</td>
-                                <td>None </td>
-                        </tr>
-
-                        <tr>
-                                <td>Last Name</td>
-                                <td>Text input</td>
-                                <td>lastname</td>
-                                <td>Collects the student's last name.</td>
-                                <td>None</td>
-                        </tr>
-
-                            <tr>
-                            <td>Semester</td>
+                       <tr>
+                            <td>Student Selection</td>
                             <td>Select list</td>
-                            <td>semester</td>
-                            <td>Allows the user to select Spring, Summer, or Fall.</td>
-                            <td>None</td>
+                            <td>student</td>
+                            <td>Allows the user to select a student
+                                retrieved from the database.</td>
+                            <td>Student list population function.</td>
                         </tr>
 
                         <tr>
-                            <td>Course Prefix</td>
-                            <td>Text input</td>
-                            <td>courseprefix</td>
-                            <td>Collects the course prefix, such as CSCI.</td>
-                            <td>None</td>
+                            <td>Course Selection</td>
+                            <td>Select list</td>
+                            <td>course</td>
+                            <td>Allows the user to select a course
+                                retrieved from the database.</td>
+                            <td>Course list population function.</td>
                         </tr>
 
                         <tr>
-                            <td>Course Number</td>
-                            <td>Text input</td>
-                            <td>coursenumber</td>
-                            <td>Collects the course number.</td>
-                            <td>None</td>
-                        </tr>
-
-                        <tr>
-                            <td>Course Section</td>
-                            <td>Text input</td>
-                            <td>coursesection</td>
-                            <td>Collects the section number or identifier for the course.</td>
-                            <td>None</td>
-                        </tr>
-
-                        <tr>
-                            <td>Submit</td>
+                            <td>Register</td>
                             <td>Submit button</td>
                             <td>None</td>
-                            <td>Allows the user to submit the register course form.</td>
-                            <td>Register Course form submit event handler (anonymous function)</td>
+                            <td>Submits the selected student and course
+                                for registration.</td>
+                            <td>Register Course submit event handler.</td>
                         </tr>
 
                     </tbody>
@@ -636,59 +639,32 @@ before.">
 
                     <tbody>
                         <tr>
-                                <td>First Name</td>
-                                <td>Text input</td>
-                                <td>firstname</td>
-                                <td>Collects the student's first name.</td>
-                                <td>None </td>
-                        </tr>
-
-                        <tr>
-                                <td>Last Name</td>
-                                <td>Text input</td>
-                                <td>lastname</td>
-                                <td>Collects the student's last name.</td>
-                                <td>None</td>
-                        </tr>
-
-                            <tr>
-                            <td>Semester</td>
+                            <td>Student Selection</td>
                             <td>Select list</td>
-                            <td>semester</td>
-                            <td>Allows the user to select Spring, Summer, or Fall.</td>
-                            <td>None</td>
+                            <td>student</td>
+                            <td>Allows the user to select a student
+                                retrieved from the database.</td>
+                            <td>Student list population and Drop Course
+                                change event handler.</td>
                         </tr>
 
                         <tr>
-                            <td>Course Prefix</td>
-                            <td>Text input</td>
-                            <td>courseprefix</td>
-                            <td>Collects the course prefix, such as CSCI.</td>
-                            <td>None</td>
+                            <td>Course Selection</td>
+                            <td>Select list</td>
+                            <td>course</td>
+                            <td>Allows the user to select a course
+                                to be dropped.</td>
+                            <td>Course list population function and
+                                Drop Course change event handler.</td>
                         </tr>
 
                         <tr>
-                            <td>Course Number</td>
-                            <td>Text input</td>
-                            <td>coursenumber</td>
-                            <td>Collects the course number.</td>
-                            <td>None</td>
-                        </tr>
-
-                        <tr>
-                            <td>Course Section</td>
-                            <td>Text input</td>
-                            <td>coursesection</td>
-                            <td>Collects the section number or identifier for the course.</td>
-                            <td>None</td>
-                        </tr>
-
-                        <tr>
-                            <td>Submit</td>
+                            <td>Drop</td>
                             <td>Submit button</td>
                             <td>None</td>
-                            <td>Allows the user to submit the drop course form.</td>
-                            <td>Drop Course form submit event handler (anonymous function)</td>
+                            <td>Submits a request to remove the selected
+                                student's course registration.</td>
+                            <td>Drop Course submit event handler.</td>
                         </tr>
 
                     </tbody>
@@ -1093,73 +1069,119 @@ before.">
                         students are returned.
                     </td>
                 </tr>
+
+                <!--Dropdown Population Callbacks-->
+                <tr>
+                    <td>Student and Course dropdown population callbacks</td>
+
+                    <td>Retrieves student and course information
+                        and populates the dropdown lists.</td>
+
+                    <td>The JSON arrays returned by the server.</td>
+
+                    <td>None.</td>
+
+                    <td>registercourse.html, dropcourse.html</td>
+
+                    <td>Populates the student and course select elements.</td>
+
+                    <td>
+                        The Fetch API sends GET requests to
+                        /studentSelectList and /courseSelectList.
+                        The JSON responses are processed using forEach().
+                        The createElement() and appendChild() methods
+                        are used to create and add dropdown options.
+                        Each option stores the corresponding student
+                        or course ID as its value.
+                    </td>
+                </tr>
                             
 
                 <!-- Register Course: Submit Event Handler -->
                 <tr>
-                    <td>Register course submit event handler (anonymous callback)</td>
-                    <td>
-                        Validates the course information, student first and last name before displaying the
-                        submitted data.
-                    </td>
-                    <td>
-                        The event object, event, which represents the form submission.
-                        The function also reads the values entered into the Year,
-                        Course Prefix, Course Number, Course Section, student first and last names.
-                    </td>
-                    <td>
-                        None. The function uses a variable errorMessage to track whether the form passes validation.
-                    </td>
+                    <td>Register Course submit event handler
+                        (anonymous callback)</td>
+
+                    <td>Submits a request to register a student
+                        for a selected course.</td>
+
+                    <td>The event object, event, representing
+                        the form submission.</td>
+
+                    <td>None.</td>
+
                     <td>registercourse.html</td>
+
+                    <td>Reads the student and course selection lists
+                        and displays the server response through an alert.</td>
+
                     <td>
-                        The register course form and its Year, Course Prefix, Course Number,
-                        Course Section, Student First Name,
-                        and Student Last Name.
-                        An alert box is displayed if all validation checks pass.
-                    </td>
-                    <td>
-                        The event handler is registered using addEventListener()
-                        to respond when the form is submitted. It retrieves the
-                        entered values and checks them against the validation rules
-                        using regular expressions. If any validation check fails,
-                        it displays the error messages to the user using the alert box and prevents
-                        the form from submitting. If all checks pass, it prevents
-                        the normal form submission and displays the entered course
-                        information in an alert box.
+                        The event handler uses preventDefault() to
+                        prevent normal form submission. It retrieves
+                        the selected student ID and course ID and
+                        converts them to JSON using JSON.stringify().
+
+                        The Fetch API sends a POST request to
+                        /registerCourse. The JSON response is processed
+                        and the response message is displayed to the user.
                     </td>
                 </tr>
-                
+
+<!--may need to revise this later-->
+                <!--drop course change event handler-->
+                <tr>
+                    <td>Drop Course change event handler
+                        (anonymous callback)</td>
+
+                    <td>Requests course information when a
+                        form selection changes.</td>
+
+                    <td>The event object, event.</td>
+
+                    <td>None.</td>
+
+                    <td>dropcourse.html</td>
+
+                    <td>Appends returned options to the course
+                        selection list.</td>
+
+                    <td>
+                        The event handler uses addEventListener()
+                        to detect changes within the form.
+                        It sends a GET request to /viewCoursesByStudent
+                        and processes the JSON response to create
+                        and append course options.
+                    </td>
+                </tr>
 
                  <!-- Drop Course: Submit Event Handler -->
                 <tr>
-                    <td>Drop course submit event handler (anonymous callback)</td>
-                    <td>
-                        Validates the course information, student first and last name before displaying the
-                        submitted data.
-                    </td>
-                    <td>
-                        The event object, event, which represents the form submission.
-                        The function also reads the values entered into the Year,
-                        Course Prefix, Course Number, Course Section, student first and last names.
-                    </td>
-                    <td>
-                        None. The function uses a variable errorMessage to track whether the form passes validation.
-                    </td>
+                    <td>Drop Course submit event handler
+                        (anonymous callback)</td>
+
+                    <td>Submits a request to remove a student's
+                        registration for a selected course.</td>
+
+                    <td>The event object, event, representing
+                        the form submission.</td>
+
+                    <td>None.</td>
+
                     <td>dropcourse.html</td>
+
+                    <td>Reads the student and course selection lists
+                        and displays the server response through an alert.</td>
+
                     <td>
-                        The drop course form and its Year, Course Prefix, Course Number,
-                        Course Section, Student First Name,
-                        and Student Last Name.
-                        An alert box is displayed if all validation checks pass.
-                    </td>
-                    <td>
-                        The event handler is registered using addEventListener()
-                        to respond when the form is submitted. It retrieves the
-                        entered values and checks them against the validation rules
-                        using regular expressions. If any validation check fails, It displays the error
-                        message to the user in an alert box.
-                        If all checks pass, it prevents the normal form submission and displays the entered course
-                        information in an alert box.
+                        The event handler uses preventDefault()
+                        to prevent normal form submission.
+                        It retrieves the selected student ID and
+                        course ID and converts them to JSON
+                        using JSON.stringify().
+
+                        The Fetch API sends a POST request to
+                        /dropCourse. The JSON response is processed
+                        and the response message is displayed to the user.
                     </td>
                 </tr>
 
@@ -1506,13 +1528,170 @@ before.">
             </thead>
 
             <tbody>
+                <tr>
+                    <td>GET</td>
+                    <td>/instructorSelectList</td>
+                    <td>Retrieves instructors from the database
+                        to populate instructor dropdown lists.</td>
+                    <td>None.</td>
+                    <td>JSON array containing instructor_id,
+                        instructor_first_name, and instructor_last_name.</td>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>/studentSelectList</td>
+                    <td>Retrieves students from the database
+                        to populate student dropdown lists.</td>
+                    <td>None.</td>
+                    <td>JSON array containing student_id,
+                        student_first_name, and student_last_name.</td>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>/courseSelectList</td>
+                    <td>Retrieves courses from the database
+                        to populate course dropdown lists.</td>
+                    <td>None.</td>
+                    <td>JSON array containing course_id, course_prefix,
+                        course_number, course_section.</td>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>/semesterSelectList</td>
+                    <td>Retrieves distinct semester and year
+                        combinations from the Courses table.</td>
+                    <td>None.</td>
+                    <td>JSON array containing course_semester
+                        and course_year.</td>
+                </tr>
+
+                <tr>
+                    <td>POST</td>
+                    <td>/addStudent</td>
+                    <td>Adds a new student to the Students table.</td>
+                    <td>JSON body containing firstname, lastname,
+                        year, major, and email.</td>
+                    <td>JSON object containing success, message,
+                        firstname, lastname, year, major, and email
+                        upon successful insertion.</td>
+                </tr>
+
+                <tr>
+                    <td>POST</td>
+                    <td>/addInstructor</td>
+                    <td>Adds a new instructor to the Instructors table.</td>
+                    <td>JSON body containing instructor_first_name,
+                        instructor_last_name, instructor_dept,
+                        instructor_rank, and instructor_email.</td>
+                    <td>JSON object containing success, message,
+                        firstname, lastname, Department, Rank, and email
+                        upon successful insertion.</td>
+                </tr>
+
+                <tr>
+                    <td>POST</td>
+                    <td>/addCourse</td>
+                    <td>Adds a new course to the Courses table
+                        and associates it with an instructor.</td>
+                    <td>JSON body containing semester, year,
+                        coursePrefix, courseNumber, courseSection,
+                        courseName, room, daysOffered, selectedTime,
+                        creditHours, enrollmentCap, and instructorId.</td>
+                    <td>JSON object containing success and
+                        a confirmation message upon successful insertion and the information stored in the database.</td>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>/viewStudentsByCourse</td>
+                    <td>Retrieves students registered for a selected
+                        course by joining the Registration, Students,
+                        and Courses tables.</td>
+                    <td>course_id (URL query parameter).</td>
+                    <td>JSON array containing student_id,
+                        student_first_name, student_last_name,
+                        student_year, student_major, and student_email.</td>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>/viewStudentsBySemester</td>
+                    <td>Retrieves students registered for courses
+                        offered during a selected semester and year.</td>
+                    <td>semester and year (URL query parameters).</td>
+                    <td>JSON array containing student_id,
+                        student_first_name, student_last_name,
+                        student_year, student_major, student_email,
+                        course_prefix, course_number, course_section,
+                        course_semester, and course_year.</td>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>/viewCoursesByStudent</td>
+                    <td>Retrieves courses registered by a selected student
+                        by joining the Courses, Instructors, and
+                        Registration tables.</td>
+                    <td>studentId (URL query parameter).</td>
+                    <td>JSON array containing course_prefix,
+                        course_number, course_section, course_name,
+                        course_days_offered, course_time, course_room,
+                        course_credit_hours, course_enrollment_cap,
+                        instructor_first_name, and instructor_last_name.</td>
+                </tr>
+
+
+                <tr>
+                    <td>GET</td>
+                    <td>/viewCoursesByInstructor</td>
+                    <td>Retrieves courses taught by a selected instructor
+                        from the Courses table.</td>
+                    <td>instructorId (URL query parameter).</td>
+                    <td>JSON array containing course_prefix,
+                        course_number, course_section, course_name,
+                        course_days_offered, course_time, course_room,
+                        course_credit_hours, and course_enrollment_cap.</td>
+                </tr>
+
+
+                <tr>
+                    <td>POST</td>
+                    <td>/registerCourse</td>
+                    <td>Registers a student for a selected course by
+                        inserting a record into the Registration table.
+                        Checks whether the student is already registered
+                        before inserting the record.</td>
+                    <td>JSON body containing student_id and course_id.</td>
+                    <td>JSON object containing success, message,
+                        student_id, and course_id upon successful
+                        registration. Returns success and an error
+                        message if registration fails or already exists.</td>
+                </tr>
+
+
+                <tr>
+                    <td>POST</td>
+                    <td>/dropCourse</td>
+                    <td>Removes a student's registration for a selected
+                        course from the Registration table.</td>
+                    <td>JSON body containing student_id and course_id.</td>
+                    <td>JSON object containing success, message,
+                        student_id, and course_id upon successful deletion.
+                        Returns success and an error message if the
+                        registration is not found or deletion fails.</td>
+                </tr>
+
+
 
             </tbody>
         </table>
 
 
       
-
+    </main>
         <footer>
         </footer>
     </body>
