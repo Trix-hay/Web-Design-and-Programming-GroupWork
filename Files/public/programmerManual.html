@@ -3,12 +3,9 @@
 <html lang = "en">
     <head>
         <meta charset="utf-8">
-        <meta name="Programmer Manual" content="Provides all information necessary for programmers that have never seen this code
-before.">
+        <meta name="Programmer Manual" content="Provides all information necessary for programmers that have never seen this code before.">
         <title>Course Registration Program Manual</title>
         <link rel="stylesheet" href="stylesheet.css">
-        
-        <!--<link rel="stylesheet" href="../stylesheet.css">-->
         
     </head>
     <body>
@@ -38,7 +35,7 @@ before.">
         
         <main>
             <h2>Programmer Manual Navigation</h2>
-            <p>Below are the links to the sections of the manual.</p>
+            <p>Click on any of the links below to jump to a specific section within the programmer manual.</p>
 
             <nav id="programmer-nav">
             <a href="#overview">Overview</a>
@@ -70,7 +67,8 @@ before.">
 
             <p>
                 The back end of the application is implemented using Node.js,
-                Express, and SQLite. The Express server receives HTTP requests
+                Express, and SQLite. Note that Express is a framework used with Node.js.
+                The Express server receives HTTP requests
                 from the client, executes the appropriate SQL queries, and
                 returns responses in JSON format. The SQLite database stores
                 information associated with students, instructors, courses,
@@ -79,7 +77,7 @@ before.">
 
             <p>
                 Client-side JavaScript uses the Fetch API to send information
-                to and retrieve information from the Express server.
+                back and forth between the Express server.
                 The responses returned by the server are used to populate
                 dropdown lists, generate tables, and display confirmation
                 or error messages to the user.
@@ -104,7 +102,7 @@ before.">
                 Upon successful validation, the student information
                 is sent to the Express server through a POST request
                 to the /addStudent route. The information is stored
-                in the Students table, and the JSON response is used
+                in the Students table, and the JSON response from the server is used
                 to display a confirmation or error message.
                 </p>
 
@@ -118,7 +116,7 @@ before.">
                 Upon successful validation, the instructor information
                 is sent to the Express server through a POST request
                 to the /addInstructor route. The information is stored
-                in the Instructors table, and the JSON response is used
+                in the Instructors table, and the JSON response from the server is used
                 to display a confirmation or error message.
                 </p>
 
@@ -134,8 +132,10 @@ before.">
                 The instructor selection list is dynamically populated
                 using information retrieved from the database.
                 Upon successful validation, the course information
-                is sent to the /addCourse route through a POST request
-                and stored in the Courses table.
+                is sent to the Express server through a POST request
+                to the /addCourse route. The information is stored in the Courses table,
+                and the JSON response from the server is used
+                to display a confirmation or error message.
                 </p>
 
 
@@ -155,7 +155,7 @@ before.">
                     and course ID are sent to the /registerCourse route
                     through a POST request. The server checks for an
                     existing registration before inserting a new record
-                    into the Registration table. The JSON response is
+                    into the Registration table, and the JSON response from the server is
                     used to display a confirmation or error message.
                 </p>
                 
@@ -164,17 +164,18 @@ before.">
 
                 <p>
                     This page allows the user to remove a student's
-                    registration for a course. Dropdown lists are
-                    used to select the student and course using
-                    information retrieved from the database.
+                    registration for a course. The student and course dropdown
+                    lists are dynamically populated using information
+                    retrieved from the database through the
+                    /studentSelectList and /courseSelectList routes.
                 </p>
 
                 <p>
                     When the form is submitted, the selected student ID
                     and course ID are sent to the /dropCourse route
-                    through a POST request. The server removes the
-                    corresponding record from the Registration table.
-                    The JSON response is used to display a confirmation
+                    through a POST request. The server checks for a corresponding
+                    record before removing the record from the Registration table, and 
+                    the JSON response from the server is used to display a confirmation
                     or error message.
                 </p>
 
@@ -204,8 +205,6 @@ before.">
                 After a selection is made, the corresponding student
                 information is retrieved from the database and
                 displayed in a dynamically generated HTML table.
-                When viewing students by semester, the course prefix,
-                course number, and section are also displayed.
                 </p>
 
 
@@ -233,7 +232,7 @@ before.">
                 
                 <h3>server.js</h3>
                 <p>
-                    Contains the Node.js and Express server implementation.
+                    Contains the Express server implementation.
                     It defines the routes used to receive HTTP requests,
                     execute SQLite queries, and return responses to the
                     client-side application.
@@ -270,7 +269,7 @@ before.">
                 </p>
 
                 <p>
-                    The main project directory contains the Express server,
+                    The database folder contains the Express server,
                     database setup file, SQLite database, and Node.js
                     configuration files.
                 </p>
@@ -278,7 +277,7 @@ before.">
                 <p>
                     Express uses the public folder to serve static files
                     to the browser. The server-side files remain outside
-                    the public folder.
+                    of the public folder.
                 </p>
 
             </p>
@@ -552,8 +551,7 @@ before.">
                         <td>InstructorName</td>
                         <td>Allows the user to select an instructor
                             from the list retrieved from the database.</td>
-                        <td>Instructor list population and Add Course
-                            submit event handler.</td>
+                        <td>Instructor list population (script included in addcourse.html)</td>
                         </tr>
 
 
@@ -570,7 +568,7 @@ before.">
                             <td>Submit button</td>
                             <td>None</td>
                             <td>Allows the user to submit the Add Course form.</td>
-                            <td>Add Course form submit event handler (anonymous callback)</td>
+                            <td>Add Course form submit event handler (anonymous callback).</td>
                         </tr>
 
                     </tbody>
@@ -599,7 +597,7 @@ before.">
                             <td>student</td>
                             <td>Allows the user to select a student
                                 retrieved from the database.</td>
-                            <td>Student list population function.</td>
+                            <td>Student list population</td>
                         </tr>
 
                         <tr>
@@ -608,7 +606,7 @@ before.">
                             <td>course</td>
                             <td>Allows the user to select a course
                                 retrieved from the database.</td>
-                            <td>Course list population function.</td>
+                            <td>Course list population</td>
                         </tr>
 
                         <tr>
@@ -617,7 +615,7 @@ before.">
                             <td>None</td>
                             <td>Submits the selected student and course
                                 for registration.</td>
-                            <td>Register Course submit event handler.</td>
+                            <td>Register Course form submit event handler.</td>
                         </tr>
 
                     </tbody>
@@ -644,8 +642,7 @@ before.">
                             <td>student</td>
                             <td>Allows the user to select a student
                                 retrieved from the database.</td>
-                            <td>Student list population and Drop Course
-                                change event handler.</td>
+                            <td>Student list population</td>
                         </tr>
 
                         <tr>
@@ -654,8 +651,7 @@ before.">
                             <td>course</td>
                             <td>Allows the user to select a course
                                 to be dropped.</td>
-                            <td>Course list population function and
-                                Drop Course change event handler.</td>
+                            <td>Course list population.</td>
                         </tr>
 
                         <tr>
@@ -664,7 +660,7 @@ before.">
                             <td>None</td>
                             <td>Submits a request to remove the selected
                                 student's course registration.</td>
-                            <td>Drop Course submit event handler.</td>
+                            <td>Drop Course form submit event handler.</td>
                         </tr>
 
                     </tbody>
@@ -769,7 +765,7 @@ before.">
                             <td>courseList</td>
                             <td>Displays courses retrieved from
                                 the database.</td>
-                            <td>View Students change event handler</td>
+                            <td>Course selection change event handler</td>
                         </tr>
 
                         <tr>
@@ -778,7 +774,7 @@ before.">
                             <td>semesterList</td>
                             <td>Displays available semesters and years
                                 retrieved from the database.</td>
-                            <td>View Students change event handler</td>
+                            <td>Semester selection change event handler</td>
                         </tr>
                     </tbody>
                 </table>
@@ -825,18 +821,16 @@ before.">
                         confirmation or error messages through alerts.</td>
 
                     <td>
-                        The event handler uses addEventListener() to
-                        detect form submission and preventDefault()
-                        to prevent normal form submission. It validates
-                        the entered information using regular expressions
+                        The event handler retrives and validates
+                        the student information using regular expressions
                         and conditional statements.
 
                         If validation passes, the student information is
                         stored in a studentData object and converted to
-                        JSON using JSON.stringify(). The Fetch API sends
-                        a POST request to /addStudent. The server response
-                        is processed and an appropriate message is
-                        displayed to the user.
+                        JSON using JSON.stringify().
+                        The Fetch API sends a POST request to /addStudent.
+                        The server response is processed and an appropriate
+                        message is displayed to the user.
                     </td>
                 </tr>
 
@@ -920,15 +914,14 @@ before.">
                         and displays messages through alerts.</td>
 
                     <td>
-                        The event handler validates the course
+                        The event handler retrieves and validates the course
                         information using regular expressions and
                         conditional statements. If validation passes,
-                        it retrieves the selected time and instructor ID.
-
-                        The information is stored in an addCourseData
+                        the information is stored in an addCourseData
                         object and converted to JSON using JSON.stringify().
+
                         The Fetch API sends a POST request to /addCourse.
-                        The response message is displayed to the user.
+                        The server response is processed and an appropriate message is displayed to the user.
                     </td>
                 </tr>
 
@@ -1006,7 +999,8 @@ before.">
                         The function retrieves the selected instructor ID
                         and sends a GET request to /viewCoursesByInstructor.
                         It processes the JSON response and dynamically
-                        generates a table of the returned courses.
+                        generates a table using createElement() and
+                        appendChild().
                         An alert is displayed if no courses are returned.
                     </td>
                 </tr>
@@ -1063,9 +1057,9 @@ before.">
                         separate the semester and year and sends them
                         to /viewStudentsBySemester.
 
-                        The JSON response is used to dynamically generate
-                        a table using createElement(), forEach(), and
-                        appendChild(). A message is displayed if no
+                        It processes the JSON response and dynamically
+                        generates a table using createElement() and
+                        appendChild(). A alert is displayed if no
                         students are returned.
                     </td>
                 </tr>
@@ -1127,7 +1121,6 @@ before.">
                     </td>
                 </tr>
 
-<!--may need to revise this later-->
                 <!--drop course change event handler-->
                 <tr>
                     <td>Drop Course change event handler
@@ -1136,7 +1129,7 @@ before.">
                     <td>Requests course information when a
                         form selection changes.</td>
 
-                    <td>The event object, event.</td>
+                    <td>The event object, event, representing the form submission.</td>
 
                     <td>None.</td>
 
@@ -1555,7 +1548,7 @@ before.">
                         to populate course dropdown lists.</td>
                     <td>None.</td>
                     <td>JSON array containing course_id, course_prefix,
-                        course_number, course_section.</td>
+                        course_number, and course_section.</td>
                 </tr>
 
                 <tr>
@@ -1600,8 +1593,10 @@ before.">
                         coursePrefix, courseNumber, courseSection,
                         courseName, room, daysOffered, selectedTime,
                         creditHours, enrollmentCap, and instructorId.</td>
-                    <td>JSON object containing success and
-                        a confirmation message upon successful insertion and the information stored in the database.</td>
+                    <td>JSON object containing success, message, semester, year, coursePrefix,
+                        courseNumber, courseSection, courseName, room,
+                        daysOffered, selectedTime, creditHours, enrollmentCap, and instructorId
+                        upon successful insertion.</td>
                 </tr>
 
                 <tr>

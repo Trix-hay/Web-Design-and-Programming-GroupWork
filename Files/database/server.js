@@ -52,7 +52,7 @@ app.get("/studentSelectList", (req, res) => {
 // gets the courses from the database
 app.get("/courseSelectList", (req, res) => {
     db.all(
-        `SELECT course_id, course_prefix,course_number,course_section
+        `SELECT course_id, course_prefix, course_number, course_section
         FROM Courses`,
         [],
         (err, rows) => {

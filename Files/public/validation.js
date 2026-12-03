@@ -420,105 +420,45 @@ if (dropCourseForm) {
     dropCourseForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
-
-        var errorMessage = "";
-
-        const nameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-        // const semRegex = /^(Spring|Summer|Fall) (202[6-9]|20[3-9][0-9]{3})$/;
-        const coursePreRegex = /^[A-Z]{3,4}$/;
-        const courseNumRegex = /^[0-3][0-9]{2}$/;
-        const courseSecRegex = /^[0-9]{2}$/;
-
         const firstname = event.target.elements.firstname.value;
         const lastname = event.target.elements.lastname.value;
-        // const semester = event.target.elements.semester.value;
         const courseprefix = event.target.elements.courseprefix.value;
         const coursenumber = event.target.elements.coursenumber.value;
         const coursesection = event.target.elements.coursesection.value;
 
-        if (!firstname) {
-            errorMessage += "Error: first name is a required field.\n";
-        }
-        else if (!nameRegex.test(firstname)) {
-            errorMessage += "Error: first name does not match required format. The name must be a string with spaces, hyphens and apostrophes allowed.\n";
-        }
+        const courseData = {
+            firstname: firstname,
+            lastname: lastname,
+            courseprefix: courseprefix,
+            coursenumber: coursenumber,
+            coursesection: coursesection
+        };
 
-        if (!lastname) {
-            errorMessage += "Error: last name is a required field.\n";
-        }
-        else if (!nameRegex.test(lastname)) {
-            errorMessage += "Error: last name does not match required format. The name must be a string with spaces, hyphens and apostrophes allowed.\n";
-        }
-
-        // if (!semester) {
-        //     errorMessage += "Error: semester is a required field.\n";
-        // }
-        // else if (!semRegex.test(semester)) {
-        //     errorMessage += "Error: semester does not match required format. The year should consist of 4 digits and can not be before 2026.\n";
-        // }
-
-        if (!courseprefix) {
-            errorMessage += "Error: course prefix is a required field.\n";
-        }
-        else if (!coursePreRegex.test(courseprefix)) {
-            errorMessage += "Error: course prefix does not match required format. The prefix must be 3 or 4 uppercase letters.\n";
-        }
-
-        if (!coursenumber) {
-            errorMessage += "Error: course number is a required field.\n";
-        }
-        else if (!courseNumRegex.test(coursenumber)) {
-            errorMessage += "Error: course number does not match required format. The course number should be exactly 3 digits and be between 100 and 499.\n";
-        }
-
-        if (!coursesection) {
-            errorMessage += "Error: course section is a required field.\n";
-        }
-        else if (!courseSecRegex.test(coursesection)) {
-            errorMessage += "Error: course section does not match required format. The course section must be exactly 2 digits.\n";
-        }
-
-        if (errorMessage.length > 0) {
-            alert(errorMessage);
-            event.preventDefault();
-        }
-        else {
-            event.preventDefault();
-
-            const courseData = {
-                firstname: firstname,
-                lastname: lastname,
-                courseprefix: courseprefix,
-                coursenumber: coursenumber,
-                coursesection: coursesection
-            };
-
-            fetch("/dropCourse", {
-                method: "POST",
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(courseData)
+        fetch("/dropCourse", {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(courseData)
+        })
+            .then(response => response.json())
+            .then(res => {
+                if (res.success) {
+                    alert(`${res.message}
+                        First Name: ${res.firstname}
+                        Last Name: ${res.lastname}
+                        Course: ${res.courseprefix + " " + res.coursenumber}
+                        Course Section: ${res.coursesection}`
+                    )
+                }
+                else {
+                    alert(res.message);
+                }
             })
-                .then(response => response.json())
-                .then(res => {
-                    if (res.success) {
-                        alert(`${res.message}
-                            First Name: ${res.firstname}
-                            Last Name: ${res.lastname}
-                            Course: ${res.courseprefix + " " + res.coursenumber}
-                            Course Section: ${res.coursesection}`
-                        )
-                    }
-                    else {
-                        alert(res.message);
-                    }
-                })
-            .catch(error => {
-                console.error("Error:", error);
-                alert("Error Occurred Dropping the Course")
-            })
-        }
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Error Occurred Dropping the Course")
+        })
     });
 }
 
@@ -674,104 +614,47 @@ if (registerCourseForm) {
     registerCourseForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        let errorMessage = "";
-
-        const nameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
-        // const semRegex = /^(Spring|Summer|Fall) (202[6-9]|20[3-9][0-9]{3})$/;
-        const coursePreRegex = /^[A-Z]{3,4}$/;
-        const courseNumRegex = /^[0-3][0-9]{2}$/;
-        const courseSecRegex = /^[0-9]{2}$/;
-
         const firstname = event.target.elements.firstname.value;
         const lastname = event.target.elements.lastname.value;
-        // const semester = event.target.elements.semester.value;
         const courseprefix = event.target.elements.courseprefix.value;
         const coursenumber = event.target.elements.coursenumber.value;
         const coursesection = event.target.elements.coursesection.value;
 
-        if (!firstname) {
-            errorMessage += "Error: first name is a required field.\n";
-        }
-        else if (!nameRegex.test(firstname)) {
-            errorMessage += "Error: student first name does not match required format. The name must be a string with spaces, hyphens and apostrophes allowed.\n";
-        }
+        event.preventDefault();
 
-        if (!lastname) {
-            errorMessage += "Error: last name is a required field.\n";
-        }
-        else if (!nameRegex.test(lastname)) {
-            errorMessage += "Error: student last name does not match required format. The name must be a string with spaces, hyphens and apostrophes allowed.\n";
-        }
+        const courseData = {
+            firstname: firstname,
+            lastname: lastname,
+            courseprefix: courseprefix,
+            coursenumber: coursenumber,
+            coursesection: coursesection
+        };
 
-        // if (!semester) {
-        //     errorMessage += "Error: semester is a required field.\n";
-        // }
-        // else if (!semRegex.test(semester)) {
-        //     errorMessage += "Error: semester does not match required format. The year should consist of 4 digits and can not be before 2026.\n";
-        // }
-
-        if (!courseprefix) {
-            errorMessage += "Error: course prefix is a required field.\n";
-        }
-        else if (!coursePreRegex.test(courseprefix)) {
-            errorMessage += "Error: course prefix does not match required format. The prefix must be 3 or 4 uppercase letters.\n";
-        }
-
-        if (!coursenumber) {
-            errorMessage += "Error: course number is a required field.\n";
-        }
-        else if (!courseNumRegex.test(coursenumber)) {
-            errorMessage += "Error: course number does not match required format. The course number should be exactly 3 digits and be between 100 and 499.\n";
-        }
-
-        if (!coursesection) {
-            errorMessage += "Error: course section is a required field.\n";
-        }
-        else if (!courseSecRegex.test(coursesection)) {
-            errorMessage += "Error: course section does not match required format. The course section must be exactly 2 digits. \n";
-        }
-
-        if (errorMessage.length > 0) {
-            alert(errorMessage);
-            event.preventDefault();
-        }
-        else {
-            event.preventDefault();
-
-            const courseData = {
-                firstname: firstname,
-                lastname: lastname,
-                courseprefix: courseprefix,
-                coursenumber: coursenumber,
-                coursesection: coursesection
-            };
-
-            fetch("/dropCourse", {
-                method: "POST",
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(courseData)
+        fetch("/dropCourse", {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(courseData)
+        })
+            .then(response => response.json())
+            .then(res => {
+                if (res.success) {
+                    alert(`${res.message}
+                        First Name: ${res.firstname}
+                        Last Name: ${res.lastname}
+                        Course: ${res.courseprefix + " " + res.coursenumber}
+                        Course Section: ${res.coursesection}`
+                    )
+                }
+                else {
+                    alert(res.message);
+                }
             })
-                .then(response => response.json())
-                .then(res => {
-                    if (res.success) {
-                        alert(`${res.message}
-                            First Name: ${res.firstname}
-                            Last Name: ${res.lastname}
-                            Course: ${res.courseprefix + " " + res.coursenumber}
-                            Course Section: ${res.coursesection}`
-                        )
-                    }
-                    else {
-                        alert(res.message);
-                    }
-                })
-            .catch(error => {
-                console.error("Error:", error);
-                alert("Error Occurred Registering the Course")
-            })
-        }
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Error Occurred Registering the Course")
+        })
     });
 }
 
