@@ -244,6 +244,9 @@ if (addCourseForm) { //confirm the page has this specific form before running va
             }
 
             const instructorId = document.getElementById("InstructorName").value; //contains instructor_id, get it once form is submitted so most recent/changed value is what gets used
+            
+            const chosenInstructor = document.getElementById("InstructorName");
+            const instructorName = chosenInstructor.options[chosenInstructor.selectedIndex].text;
 
             //gather values enterted in the form
             const addCourseData = {
@@ -271,7 +274,14 @@ if (addCourseForm) { //confirm the page has this specific form before running va
             })
                 .then(response => response.json())
                 .then(displayMessage => {
-                    alert(displayMessage.message);
+                    alert(`${displayMessage.message}
+                        Year: ${displayMessage.semester} ${displayMessage.year}
+                        Course Prefix: ${displayMessage.coursePrefix}
+                        Course: ${displayMessage.courseName} ${displayMessage.courseNumber}-${displayMessage.courseSection}
+                        Room: ${displayMessage.room}
+                        Time: ${displayMessage.daysOffered}
+                        Credit Hours: ${displayMessage.creditHours}
+                        Instructor Name: ${instructorName}`);
 
                 });
 

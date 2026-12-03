@@ -132,7 +132,19 @@ app.post("/addCourse", (req, res) => {
             else {
                 res.status(201).json({
                     success: true,
-                    message: "Add Course SQL Insert command complete."
+                    message: "Add Course SQL Insert command complete.",
+                    semester: semester,
+                    year: year,
+                    coursePrefix: coursePrefix,
+                    courseNumber: courseNumber,
+                    courseSection: courseSection,
+                    courseName: courseName,
+                    room: room,
+                    daysOffered: daysOffered,
+                    selectedTime: selectedTime,
+                    creditHours: creditHours,
+                    enrollmentCap: enrollmentCap,
+                    instructorId: instructorId
                 });
                 console.log("Add Course SQL Insert command complete");
             }
