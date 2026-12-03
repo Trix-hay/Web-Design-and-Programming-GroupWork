@@ -664,7 +664,7 @@ if (registerCourseForm) {
     registerCourseForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        var errorMessage = "";
+        let errorMessage = "";
 
         const nameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
         // const semRegex = /^(Spring|Summer|Fall) (202[6-9]|20[3-9][0-9]{3})$/;
