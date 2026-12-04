@@ -46,7 +46,6 @@
                 <option value="">Select A Course</option>
             </select>
             <br>
-            <br>
             <button type="submit">Drop</button>
         </form>
 
@@ -99,6 +98,12 @@
     })
     drop.addEventListener("submit", function (event) {
         event.preventDefault();
+        const student = document.getElementById("student");
+        const course = document.getElementById("course");
+
+        const studentName = student.options[student.selectedIndex].text;
+        const courseName = course.options[course.selectedIndex].text;
+
         console.log(JSON.stringify(event));
         console.log(event.target.elements);
 
@@ -109,9 +114,16 @@
             },
             body: JSON.stringify({ student_id: event.target.elements.student.value, course_id: event.target.elements.course.value })
         }).then(response => response.json())
-            .then(res => {
-                alert(JSON.stringify(res.message))
-            });
+                .then(res => {
+            if (res.success) {
+                alert(`${res.message}
+        Student: ${studentName}
+        Course: ${courseName}`);
+            } else {
+                alert(res.message);
+            }
+        });
+            
 
     });
 </script>
