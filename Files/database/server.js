@@ -52,7 +52,7 @@ app.get("/studentSelectList", (req, res) => {
 // gets the courses from the database
 app.get("/courseSelectList", (req, res) => {
     db.all(
-        `SELECT course_id, course_prefix, course_number, course_section
+        `SELECT course_id, course_prefix,course_number,course_section,course_semester, course_year
         FROM Courses`,
         [],
         (err, rows) => {
@@ -132,19 +132,7 @@ app.post("/addCourse", (req, res) => {
             else {
                 res.status(201).json({
                     success: true,
-                    message: "Add Course SQL Insert command complete.",
-                    semester: semester,
-                    year: year,
-                    coursePrefix: coursePrefix,
-                    courseNumber: courseNumber,
-                    courseSection: courseSection,
-                    courseName: courseName,
-                    room: room,
-                    daysOffered: daysOffered,
-                    selectedTime: selectedTime,
-                    creditHours: creditHours,
-                    enrollmentCap: enrollmentCap,
-                    instructorId: instructorId
+                    message: "Add Course SQL Insert command complete."
                 });
                 console.log("Add Course SQL Insert command complete");
             }
@@ -240,8 +228,8 @@ app.post("/addInstructor", (req, res) => {
 // DROP COURSE -- Drew
 
 app.post("/dropCourse", (req, res) => {
-    const student_id = req.body.student_id;
-    const course_id = req.body.course_id;
+    var student_id = req.body.student_id;
+    var course_id = req.body.course_id;
     db.run(
         `DELETE FROM Registration 
         WHERE student_id = ? AND course_id = ?`,
@@ -254,8 +242,6 @@ app.post("/dropCourse", (req, res) => {
                     message: "Cannot Delete Registration"
                 });
             }
-
-            console.log(this.changes);
 
             if (this.changes === 0) {
                 return res.status(404).json({
@@ -273,54 +259,51 @@ app.post("/dropCourse", (req, res) => {
         }
     );          
 });
-
 // REGISTER COURSE -- Drew
 
 app.post("/registerCourse", (req, res) => {
-    const student_id = req.body.student_id;
-    const course_id = req.body.course_id;
-    db.get(`SELECT COUNT(*) AS count FROM Registration WHERE student_id = ${student_id} AND course_id = ${course_id}`, 
-        [], 
+    var student_id = req.body.student_id;
+    var course_id = req.body.course_id;
+    db.get(`SELECT COUNT(*) AS count FROM Registration WHERE student_id = ? AND course_id = ?`,
+        [student_id, course_id],
         (err, row) => {
-
-            if (err) {
-                console.error(err.message);
-                return;
-            }
-
-            if (row.count !== 0) {
-                return res.status(500).json({
-                    success: false,
-                    message: "Student already registered for course."
-                });
-            }
-            else {
-                db.run(
-                    `INSERT INTO Registration
-                    (student_id, course_id)
-                    VALUES (?, ?)`,
-                    [student_id, course_id],
-
-                    function (err) {
-                        if (err) {
-                            return res.status(500).json({
-                                success: false,
-                                message: "Error adding course registration."
-                            });
-                        }
-                        else {
-                            return res.status(201).json({
-                                success: true,
-                                message: "Registration added successfully.",
-                                student_id: student_id,
-                                course_id: course_id,
-                            });
-                        }
-                    }
-                );
-            }
+        if (err) {
+            console.error(err.message);
+            return;
         }
-    );
+
+        if (row.count !== 0) {
+            return res.status(500).json({
+                success: false,
+                message: "Student already registered for course."
+            });
+        }
+        else {
+            db.run(
+                `INSERT INTO Registration
+                (student_id, course_id)
+                VALUES (?, ?)`,
+                [student_id, course_id],
+
+                function (err) {
+                    if (err) {
+                        return res.status(500).json({
+                            success: false,
+                            message: "Error adding course registration."
+                        });
+                    }
+                    else {
+                        return res.status(201).json({
+                            success: true,
+                            message: "Registration added successfully.",
+                            student_id: student_id,
+                            course_id: course_id,
+                        });
+                    }
+                }
+            );
+        }
+    });
 });
 
 // VIEW COURSES -- Maisee
