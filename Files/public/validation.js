@@ -2,9 +2,7 @@
 console.log("Validation.js is running!");
 const addCourseForm = document.getElementById("addCourseForm");
 const addInstructorForm = document.getElementById("addInstructorForm");
-const dropCourseForm = document.getElementById("dropCourseForm");
 const enrollStudentForm = document.getElementById("enrollStudentForm");
-const registerCourseForm = document.getElementById("registerCourseForm");
 const viewStudentsForm = document.getElementById("viewStudentsForm");
 const viewCoursesForm = document.getElementById("viewCoursesForm");
 
@@ -414,54 +412,6 @@ if (addInstructorForm) {
     });
 }
 
-// -----DROP COURSE-----Drew
-
-if (dropCourseForm) {
-    dropCourseForm.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-        const firstname = event.target.elements.firstname.value;
-        const lastname = event.target.elements.lastname.value;
-        const courseprefix = event.target.elements.courseprefix.value;
-        const coursenumber = event.target.elements.coursenumber.value;
-        const coursesection = event.target.elements.coursesection.value;
-
-        const courseData = {
-            firstname: firstname,
-            lastname: lastname,
-            courseprefix: courseprefix,
-            coursenumber: coursenumber,
-            coursesection: coursesection
-        };
-
-        fetch("/dropCourse", {
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(courseData)
-        })
-            .then(response => response.json())
-            .then(res => {
-                if (res.success) {
-                    alert(`${res.message}
-                        First Name: ${res.firstname}
-                        Last Name: ${res.lastname}
-                        Course: ${res.courseprefix + " " + res.coursenumber}
-                        Course Section: ${res.coursesection}`
-                    );
-
-                }
-                else {
-                    alert(res.message);
-                }
-            })
-        .catch(error => {
-            console.error("Error:", error);
-            alert("Error Occurred Dropping the Course")
-        })
-    });
-}
 
 // -----ENROLL STUDENT-----
 
@@ -607,55 +557,6 @@ if (enrollStudentForm) {
                     alert("An error occurred while adding the student. Please try again.");
                 });
         }
-    });
-}
-
-// -----REGISTER COURSE----- Drew
-if (registerCourseForm) {
-    registerCourseForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const firstname = event.target.elements.firstname.value;
-        const lastname = event.target.elements.lastname.value;
-        const courseprefix = event.target.elements.courseprefix.value;
-        const coursenumber = event.target.elements.coursenumber.value;
-        const coursesection = event.target.elements.coursesection.value;
-
-        event.preventDefault();
-
-        const courseData = {
-            firstname: firstname,
-            lastname: lastname,
-            courseprefix: courseprefix,
-            coursenumber: coursenumber,
-            coursesection: coursesection
-        };
-
-        fetch("/dropCourse", {
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(courseData)
-        })
-            .then(response => response.json())
-            .then(res => {
-                if (res.success) {
-                    alert(`${res.message}
-                        First Name: ${res.firstname}
-                        Last Name: ${res.lastname}
-                        Course: ${res.courseprefix + " " + res.coursenumber}
-                        Course Section: ${res.coursesection}`
-                    )
-                }
-                else {
-                    alert(res.message);
-                }
-            })
-        .catch(error => {
-            console.error("Error:", error);
-            alert("Error Occurred Registering the Course")
-        })
     });
 }
 
