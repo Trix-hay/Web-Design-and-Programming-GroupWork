@@ -250,12 +250,14 @@ app.post("/dropCourse", (req, res) => {
                 });
             }
 
-            return res.status(201).json({
-                success: true,
-                message: "Registration Deleted successfully.",
-                student_id: student_id,
-                course_id: course_id,
-            });
+            else { 
+                res.status(201).json({
+                    success: true,
+                    message: "Registration Deleted successfully.",
+                    student_id: student_id,
+                    course_id: course_id
+                });
+            }
         }
     );          
 });

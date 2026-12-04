@@ -449,7 +449,8 @@ if (dropCourseForm) {
                         Last Name: ${res.lastname}
                         Course: ${res.courseprefix + " " + res.coursenumber}
                         Course Section: ${res.coursesection}`
-                    )
+                    );
+
                 }
                 else {
                     alert(res.message);
